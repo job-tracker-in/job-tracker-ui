@@ -1,17 +1,11 @@
 "use client";
 
-import { createClient } from '@/lib/supabase/client'
-import { useRouter } from "next/navigation";
+import { signOut } from "next-auth/react";
 import { useEffect } from "react";
 
 export default function SignedOutPage() {
-    const router = useRouter()
-    const supabase = createClient()
-
     useEffect(() => {
-        supabase.auth.signOut().then(() => {
-            setTimeout(() => router.replace('/login'), 500)
-        })
+        signOut({ callbackUrl: '/login' })
     }, [])
 
     return (

@@ -146,9 +146,9 @@ export default function DashboardPage() {
                 <div className="flex items-start gap-3 mb-4">
                     <div className="flex-1">
                         <DashboardHeader
-                            userName={session?.user?.user_metadata?.full_name ?? session?.user?.email}
+                            userName={session?.user?.name ?? session?.user?.email ?? undefined}
                             totalElements={totalElements}
-                            hasSessionError={false}
+                            hasSessionError={!!session?.error}
                             onLogout={handleLogout}
                         />
                     </div>
