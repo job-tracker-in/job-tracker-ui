@@ -1,5 +1,12 @@
 @import "tailwindcss";
 
+/* dark: utilities follow the theme toggle (ThemeContext puts .dark on <html>), not the OS setting.
+   Tailwind v4 ignores darkMode in tailwind.config.ts, so it has to be declared here. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Native inputs, selects, date pickers and scrollbars switch with the theme */
+.dark { color-scheme: dark; }
+
 :root {
   --font-geist-sans: 'Geist', sans-serif;
   --font-geist-mono: 'Geist Mono', monospace;

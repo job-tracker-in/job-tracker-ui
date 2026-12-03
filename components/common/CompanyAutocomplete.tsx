@@ -63,11 +63,11 @@ export default function CompanyAutocomplete({
                 onBlur={() => {
                     setTimeout(() => setShowSuggestions(false), 300);
                 }}
-                className="w-full px-3 py-2 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-400 text-gray-900 bg-white text-sm"
+                className="w-full px-3 py-2 rounded-lg border border-gray-300 dark:border-slate-600 focus:outline-none focus:ring-2 focus:ring-blue-400 text-gray-900 dark:text-slate-100 bg-white dark:bg-slate-900 text-sm"
                 placeholder="Search company..."
             />
             {showSuggestions && suggestions.length > 0 && (
-                <div className="absolute z-20 w-full mt-1 bg-white border border-gray-300 rounded-lg shadow-lg max-h-48 overflow-y-auto">
+                <div className="absolute z-20 w-full mt-1 bg-white dark:bg-slate-900 border border-gray-300 dark:border-slate-600 rounded-lg shadow-lg max-h-48 overflow-y-auto">
                     {suggestions.map((company, idx) => (
                         <div
                             key={idx}
@@ -76,7 +76,7 @@ export default function CompanyAutocomplete({
                                 onChange(company);
                                 setShowSuggestions(false);
                             }}
-                            className="px-4 py-2 hover:bg-blue-50 cursor-pointer text-gray-900"
+                            className="px-4 py-2 hover:bg-blue-50 cursor-pointer text-gray-900 dark:text-slate-100"
                         >
                             {company}
                         </div>

@@ -23,7 +23,7 @@ export default function ApplicationFilters({
     const hasActiveFilters = filters.status || filters.company || filters.from || filters.to;
 
     return (
-        <div className="bg-white/95 backdrop-blur-md rounded-2xl shadow-lg p-4 mb-4 border border-white/20">
+        <div className="bg-white/95 dark:bg-slate-900/80 backdrop-blur-md rounded-2xl shadow-lg p-4 mb-4 border border-white/20 dark:border-slate-700/60">
             {/* Main Filter Row */}
             <div className="flex flex-wrap items-center gap-3">
                 {/* Status Filter */}
@@ -31,7 +31,7 @@ export default function ApplicationFilters({
                     <select
                         value={filters.status}
                         onChange={(e) => onFilterChange('status', e.target.value)}
-                        className="w-full px-3 py-2 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-400 text-gray-900 bg-white text-sm"
+                        className="w-full px-3 py-2 rounded-lg border border-gray-300 dark:border-slate-600 focus:outline-none focus:ring-2 focus:ring-blue-400 text-gray-900 dark:text-slate-100 bg-white dark:bg-slate-900 text-sm"
                     >
                         <option value="">All Statuses</option>
                         {STATUSES.map(s => (
@@ -55,7 +55,7 @@ export default function ApplicationFilters({
                     className={`flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium transition-all ${
                         showAdvanced || hasActiveFilters
                             ? 'bg-blue-100 text-blue-700 border border-blue-300'
-                            : 'bg-gray-100 text-gray-700 hover:bg-gray-200 border border-gray-300'
+                            : 'bg-gray-100 dark:bg-slate-800 text-gray-700 dark:text-slate-300 hover:bg-gray-200 dark:hover:bg-slate-700 border border-gray-300 dark:border-slate-600'
                     }`}
                 >
                     <Filter size={16} />
@@ -67,7 +67,7 @@ export default function ApplicationFilters({
                     <select
                         value={filters.sortOrder}
                         onChange={(e) => onFilterChange('sortOrder', e.target.value as 'asc' | 'desc')}
-                        className="px-3 py-2 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-400 text-gray-900 bg-white text-sm"
+                        className="px-3 py-2 rounded-lg border border-gray-300 dark:border-slate-600 focus:outline-none focus:ring-2 focus:ring-blue-400 text-gray-900 dark:text-slate-100 bg-white dark:bg-slate-900 text-sm"
                     >
                         <option value="desc">Newest First</option>
                         <option value="asc">Oldest First</option>
@@ -76,7 +76,7 @@ export default function ApplicationFilters({
                     <select
                         value={filters.size}
                         onChange={(e) => onFilterChange('size', parseInt(e.target.value))}
-                        className="px-3 py-2 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-400 text-gray-900 bg-white text-sm"
+                        className="px-3 py-2 rounded-lg border border-gray-300 dark:border-slate-600 focus:outline-none focus:ring-2 focus:ring-blue-400 text-gray-900 dark:text-slate-100 bg-white dark:bg-slate-900 text-sm"
                     >
                         <option value="5">5</option>
                         <option value="10">10</option>
@@ -99,23 +99,23 @@ export default function ApplicationFilters({
 
             {/* Advanced Filters (Collapsible) */}
             {showAdvanced && (
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-3 mt-3 pt-3 border-t border-gray-200">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-3 mt-3 pt-3 border-t border-gray-200 dark:border-slate-700">
                     <div>
-                        <label className="block text-xs font-medium text-gray-700 mb-1">From Date</label>
+                        <label className="block text-xs font-medium text-gray-700 dark:text-slate-300 mb-1">From Date</label>
                         <input
                             type="date"
                             value={filters.from}
                             onChange={(e) => onFilterChange('from', e.target.value)}
-                            className="w-full px-3 py-2 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-400 text-gray-900 bg-white text-sm"
+                            className="w-full px-3 py-2 rounded-lg border border-gray-300 dark:border-slate-600 focus:outline-none focus:ring-2 focus:ring-blue-400 text-gray-900 dark:text-slate-100 bg-white dark:bg-slate-900 text-sm"
                         />
                     </div>
                     <div>
-                        <label className="block text-xs font-medium text-gray-700 mb-1">To Date</label>
+                        <label className="block text-xs font-medium text-gray-700 dark:text-slate-300 mb-1">To Date</label>
                         <input
                             type="date"
                             value={filters.to}
                             onChange={(e) => onFilterChange('to', e.target.value)}
-                            className="w-full px-3 py-2 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-400 text-gray-900 bg-white text-sm"
+                            className="w-full px-3 py-2 rounded-lg border border-gray-300 dark:border-slate-600 focus:outline-none focus:ring-2 focus:ring-blue-400 text-gray-900 dark:text-slate-100 bg-white dark:bg-slate-900 text-sm"
                         />
                     </div>
                 </div>

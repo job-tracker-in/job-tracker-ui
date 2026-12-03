@@ -10,7 +10,7 @@ import ApplicationFilters from "@/components/dashboard/ApplicationFilters";
 import ApplicationTable from "@/components/dashboard/ApplicationTable";
 import ApplicationKanban from "@/components/dashboard/ApplicationKanban";
 import ControlsBar from "@/components/dashboard/ControlsBar";
-import ThemeToggle from "@/components/dashboard/ThemeToggle";
+import StatusSummary from "@/components/dashboard/StatusSummary";
 import AddApplicationModal from "@/components/dashboard/AddApplicationModal";
 import QuickEditModal from "@/components/dashboard/QuickEditModal";
 import ApplicationHistoryModal from "@/components/dashboard/ApplicationHistoryModal";
@@ -21,10 +21,14 @@ import { useTheme } from "@/app/contexts/ThemeContext";
 import { AnimatePresence, motion } from "framer-motion";
 import { duration, ease, spring } from "@/lib/motion";
 
+// The board has no pagination, so it loads every application at once; the table keeps 10 per page
+const KANBAN_PAGE_SIZE = 1000;
+
 export default function DashboardPage() {
     const { session, status, handleLogout, isLoading, isAuthenticated, accessToken } = useAuth();
     const { filters, handleFilterChange, clearFilters, buildQueryString } = useFilters();
     const { theme } = useTheme();
+    const [viewMode, setViewMode] = useState<'kanban' | 'table'>('kanban');
 
     const {
         applications,
@@ -38,7 +42,9 @@ export default function DashboardPage() {
         updateApplicationFields,
     } = useApplications({
         accessToken,
-        queryString: buildQueryString(),
+        queryString: viewMode === 'kanban'
+            ? buildQueryString({ page: 0, size: KANBAN_PAGE_SIZE })
+            : buildQueryString(),
     });
 
     const [showModal, setShowModal] = useState(false);
@@ -46,7 +52,6 @@ export default function DashboardPage() {
     const [showHistoryModal, setShowHistoryModal] = useState(false);
     const [editingApplication, setEditingApplication] = useState<JobApplication | null>(null);
     const [historyApplicationId, setHistoryApplicationId] = useState<string>("");
-    const [viewMode, setViewMode] = useState<'kanban' | 'table'>('kanban');
 
     // Fetch applications when session is ready or filters change
     useEffect(() => {
@@ -62,7 +67,8 @@ export default function DashboardPage() {
         filters.company,
         filters.page,
         filters.size,
-        filters.sortOrder
+        filters.sortOrder,
+        viewMode,
     ]);
 
     // Auth check - show loading state
@@ -144,18 +150,13 @@ export default function DashboardPage() {
 
             {/* Content Container */}
             <div className="max-w-7xl mx-auto relative z-10">
-                {/* Header with Theme Toggle */}
-                <div className="flex items-start gap-3 mb-4">
-                    <div className="flex-1">
-                        <DashboardHeader
-                            userName={session?.user?.name ?? session?.user?.email ?? undefined}
-                            totalElements={totalElements}
-                            hasSessionError={!!session?.error}
-                            onLogout={handleLogout}
-                        />
-                    </div>
-                    <ThemeToggle />
-                </div>
+                {/* Header (greeting, total, theme toggle, logout) */}
+                <DashboardHeader
+                    userName={session?.user?.name ?? session?.user?.email ?? undefined}
+                    totalElements={totalElements}
+                    hasSessionError={!!session?.error}
+                    onLogout={handleLogout}
+                />
 
                 {/* CV Upload */}
                 <CvSection accessToken={accessToken} />
@@ -177,7 +178,7 @@ export default function DashboardPage() {
                     <div className={`flex items-center gap-1 rounded-full p-1 shadow-lg ml-auto border ${
                         theme === 'dark'
                             ? 'bg-gray-800 border-gray-700'
-                            : 'bg-white border-gray-200'
+                            : 'bg-white dark:bg-slate-900 border-gray-200 dark:border-slate-700'
                     }`}>
                         <button
                             onClick={() => setViewMode('kanban')}
@@ -187,7 +188,7 @@ export default function DashboardPage() {
                                     ? 'text-white'
                                     : theme === 'dark'
                                         ? 'text-gray-300 hover:text-gray-100'
-                                        : 'text-gray-600 hover:text-gray-900'
+                                        : 'text-gray-600 dark:text-slate-400 hover:text-gray-900 dark:hover:text-slate-100'
                             }`}
                         >
                             {/* One shared pill slides between the two buttons */}
@@ -211,7 +212,7 @@ export default function DashboardPage() {
                                     ? 'text-white'
                                     : theme === 'dark'
                                         ? 'text-gray-300 hover:text-gray-100'
-                                        : 'text-gray-600 hover:text-gray-900'
+                                        : 'text-gray-600 dark:text-slate-400 hover:text-gray-900 dark:hover:text-slate-100'
                             }`}
                         >
                             {/* One shared pill slides between the two buttons */}
@@ -238,6 +239,11 @@ export default function DashboardPage() {
                     animate={{ opacity: 1, y: 0, transition: { duration: duration.base, ease: ease.out } }}
                     exit={{ opacity: 0, transition: { duration: duration.fast, ease: ease.in } }}
                 >
+                {/* Status summary: the board has every application loaded, so the counts are complete */}
+                {viewMode === 'kanban' && applications.length > 0 && (
+                    <StatusSummary applications={applications} />
+                )}
+
                 {/* Kanban View */}
                 {viewMode === 'kanban' && (
                     <ApplicationKanban

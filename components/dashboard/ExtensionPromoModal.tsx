@@ -24,7 +24,7 @@ export default function ExtensionPromoModal() {
     };
 
     return (
-        <ModalShell open={show} panelClassName="bg-white rounded-3xl shadow-2xl max-w-md w-full overflow-hidden">
+        <ModalShell open={show} panelClassName="bg-white dark:bg-slate-900 rounded-3xl shadow-2xl max-w-md w-full overflow-hidden">
                 {/* Top accent bar */}
                 <div className="h-1.5 bg-gradient-to-r from-emerald-400 to-teal-500" />
 
@@ -38,14 +38,14 @@ export default function ExtensionPromoModal() {
                             <span className="inline-block bg-emerald-100 text-emerald-700 text-xs font-bold uppercase tracking-widest px-2.5 py-1 rounded-full mb-1">
                                 New
                             </span>
-                            <p className="text-gray-500 text-sm">Chrome Extension available</p>
+                            <p className="text-gray-500 dark:text-slate-400 text-sm">Chrome Extension available</p>
                         </div>
                     </div>
 
-                    <h2 className="text-2xl font-bold text-gray-900 mb-3">
+                    <h2 className="text-2xl font-bold text-gray-900 dark:text-slate-100 mb-3">
                         Add jobs in one click
                     </h2>
-                    <p className="text-gray-500 text-sm leading-relaxed mb-6">
+                    <p className="text-gray-500 dark:text-slate-400 text-sm leading-relaxed mb-6">
                         Our Chrome extension detects job postings on LinkedIn —
                         and sends all the details straight to your tracker without any copy-pasting.
                     </p>
@@ -56,7 +56,7 @@ export default function ExtensionPromoModal() {
                             "Works on LinkedIn job postings",
                             "One click to log any job instantly",
                         ].map((item) => (
-                            <li key={item} className="flex items-center gap-2.5 text-sm text-gray-600">
+                            <li key={item} className="flex items-center gap-2.5 text-sm text-gray-600 dark:text-slate-400">
                                 <span className="text-emerald-500 font-bold text-base">✓</span>
                                 {item}
                             </li>
@@ -75,7 +75,7 @@ export default function ExtensionPromoModal() {
                         </a>
                         <button
                             onClick={dismiss}
-                            className="flex-1 px-5 py-3 bg-gray-100 hover:bg-gray-200 text-gray-600 font-medium rounded-full transition-colors text-sm"
+                            className="flex-1 px-5 py-3 bg-gray-100 dark:bg-slate-800 hover:bg-gray-200 dark:hover:bg-slate-700 text-gray-600 dark:text-slate-400 font-medium rounded-full transition-colors text-sm"
                         >
                             Maybe Later
                         </button>

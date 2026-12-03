@@ -1,7 +1,7 @@
 "use client";
 
 import { NumberTicker } from "@/components/magicui/number-ticker";
-import { RevealGroup, RevealItem } from "@/components/landing/Reveal";
+import { RevealGroup, RevealItem } from "@/components/common/Reveal";
 
 const stats = [
     { value: 5, suffix: "", label: "Status Columns" },

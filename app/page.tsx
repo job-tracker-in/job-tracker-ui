@@ -9,7 +9,7 @@ import { AnimatedGridPattern } from '@/components/magicui/animated-grid-pattern'
 import { BorderBeam } from '@/components/magicui/border-beam';
 import { HeroBoardPreview } from '@/components/landing/HeroBoardPreview';
 import { LandingHeader } from '@/components/landing/LandingHeader';
-import { Reveal, RevealGroup, RevealItem } from '@/components/landing/Reveal';
+import { Reveal, RevealGroup, RevealItem } from '@/components/common/Reveal';
 import { StatsGrid } from '@/components/landing/StatsGrid';
 
 const EXTENSION_URL = 'https://chromewebstore.google.com/detail/job-tracker-extension/gmpcfhjnmladcmlnpemnegmiddeebdce';
