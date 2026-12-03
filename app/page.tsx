@@ -8,6 +8,7 @@ import {
 import { AnimatedGridPattern } from '@/components/magicui/animated-grid-pattern';
 import { BorderBeam } from '@/components/magicui/border-beam';
 import { HeroBoardPreview } from '@/components/landing/HeroBoardPreview';
+import { HeroOfferScene } from '@/components/landing/HeroOfferScene';
 import { LandingHeader } from '@/components/landing/LandingHeader';
 import { Reveal, RevealGroup, RevealItem } from '@/components/common/Reveal';
 import { StatsGrid } from '@/components/landing/StatsGrid';
@@ -131,8 +132,10 @@ export default async function Home() {
                         </Reveal>
                     </div>
 
-                    <Reveal delay={0.3} y={32}>
-                        <HeroBoardPreview />
+                    {/* Many applications in, one offer out */}
+                    <Reveal delay={0.3} y={32} className="relative">
+                        <div className="pointer-events-none absolute inset-x-10 bottom-6 top-16 rounded-full bg-[#00FFA3]/10 blur-3xl" aria-hidden="true" />
+                        <HeroOfferScene />
                     </Reveal>
                 </div>
             </section>
@@ -147,13 +150,18 @@ export default async function Home() {
                         Job searching is stressful enough. Your tracker should not be.
                     </p>
                 </Reveal>
+                <div className="grid lg:grid-cols-2 gap-10 items-center">
                 <Reveal delay={0.1}>
-                    <div className="max-w-4xl mx-auto p-10 md:p-12 bg-white/5 border border-white/10 border-l-4 border-l-[#00FFA3] space-y-6 text-[#8B92B0] text-lg leading-relaxed">
+                    <div className="p-10 md:p-12 bg-white/5 border border-white/10 border-l-4 border-l-[#00FFA3] space-y-6 text-[#8B92B0] text-lg leading-relaxed">
                         <p>Job Tracker is a straightforward Kanban board designed specifically for job seekers. No bloat, no unnecessary features—just a clean way to visualize and manage your job applications.</p>
                         <p>Track your applications across five stages: Applied, Interview, Offer, Rejected and Withdrawn. Drag and drop cards between columns, add notes, and keep everything organized in one place.</p>
                         <p>Perfect for anyone actively job hunting who wants a simple, visual way to stay on top of their search without the complexity of project management tools.</p>
                     </div>
                 </Reveal>
+                <Reveal delay={0.2}>
+                    <HeroBoardPreview />
+                </Reveal>
+                </div>
             </section>
 
             {/* Features */}
