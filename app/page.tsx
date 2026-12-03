@@ -2,58 +2,14 @@ import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { getServerSession } from 'next-auth';
 import { authOptions } from '@/lib/auth';
-import {
-    ArrowRight, Check, Columns3, ExternalLink, Filter, History, Move, NotebookPen, Puzzle, Sparkles, Table2,
-} from 'lucide-react';
-import { AnimatedGridPattern } from '@/components/magicui/animated-grid-pattern';
+import { ArrowRight, Check, Puzzle, Sparkles } from 'lucide-react';
 import { BorderBeam } from '@/components/magicui/border-beam';
 import { HeroBoardPreview } from '@/components/landing/HeroBoardPreview';
-import { HeroOfferScene } from '@/components/landing/HeroOfferScene';
 import { LandingHeader } from '@/components/landing/LandingHeader';
+import { ScrollStory } from '@/components/landing/story/ScrollStory';
 import { Reveal, RevealGroup, RevealItem } from '@/components/common/Reveal';
-import { StatsGrid } from '@/components/landing/StatsGrid';
 
 const EXTENSION_URL = 'https://chromewebstore.google.com/detail/job-tracker-extension/gmpcfhjnmladcmlnpemnegmiddeebdce';
-
-const features = [
-    {
-        icon: Columns3,
-        wide: true,
-        title: 'Kanban Board View',
-        desc: 'Visualize your entire job search pipeline at a glance. Five customizable columns: Applied, Interview, Offer, Rejected and Withdrawn. Drag and drop cards between stages to track your progress effortlessly.',
-    },
-    {
-        icon: Move,
-        title: 'Drag & Drop',
-        desc: 'Move applications between status columns with simple drag and drop. Update job status instantly by dragging cards to the appropriate column. No forms, no clicks—just natural, intuitive movement.',
-    },
-    {
-        icon: NotebookPen,
-        title: 'Notes & Details',
-        desc: 'Add notes to each application to track important details. Store company information, job titles, locations, and any other details you need. Keep everything in one place for easy reference.',
-    },
-    {
-        icon: History,
-        title: 'Status History',
-        desc: 'View complete history of status changes for every application. Track when you applied, when you got interviews, and see the full timeline of your job search journey. Never lose track of important dates.',
-    },
-    {
-        icon: ExternalLink,
-        title: 'Direct Job Links',
-        desc: 'Save the source URL for each job posting. Click on the source to instantly open the original job listing in a new tab. Quick access to job descriptions whenever you need them for interview prep.',
-    },
-    {
-        icon: Filter,
-        title: 'Filter & Sort',
-        desc: 'Filter applications by status, company, or applied date. Sort your jobs to find what you need quickly. Focus on specific companies or time periods with powerful filtering options.',
-    },
-    {
-        icon: Table2,
-        wide: true,
-        title: 'Table View',
-        desc: 'Switch between Kanban board and a clean table view with a single click. The table view lets you see all your applications in a compact list with bulk selection and delete — perfect for quick reviews.',
-    },
-];
 
 const steps = [
     {
@@ -78,69 +34,14 @@ export default async function Home() {
         redirect('/dashboard');
     }
     return (
-        <div className="min-h-screen bg-[#050816] text-[#E8F0FF] overflow-x-hidden">
+        <div className="min-h-screen bg-[#050816] text-[#E8F0FF] overflow-x-clip">
             {/* Background grid */}
             <div className="fixed inset-0 bg-[linear-gradient(90deg,rgba(0,255,163,0.03)_1px,transparent_1px),linear-gradient(rgba(0,255,163,0.03)_1px,transparent_1px)] bg-[length:50px_50px] pointer-events-none" />
 
             <LandingHeader />
 
-            {/* Hero */}
-            <section className="relative z-10 px-[5%] pt-12 pb-20 md:pt-20 md:pb-28">
-                {/* Blinking green squares, faded out towards the edges */}
-                <AnimatedGridPattern
-                    numSquares={30}
-                    maxOpacity={0.25}
-                    duration={3}
-                    repeatDelay={1}
-                    className="text-[#00FFA3] fill-[#00FFA3]/20 stroke-[#00FFA3]/10 [mask-image:radial-gradient(600px_circle_at_30%_40%,white,transparent)]"
-                />
-                <div className="pointer-events-none absolute -top-20 left-1/4 h-80 w-80 rounded-full bg-[#00FFA3]/10 blur-3xl" />
-
-                <div className="relative max-w-7xl mx-auto grid lg:grid-cols-[1.1fr_1fr] gap-14 items-center">
-                    <div>
-                        <Reveal y={12}>
-                            <span className="inline-flex items-center gap-2 border border-[#00FFA3]/30 bg-[#00FFA3]/10 px-4 py-1.5 text-xs uppercase tracking-widest font-semibold text-[#00FFA3]">
-                                <Sparkles size={14} aria-hidden="true" />
-                                Free · Chrome extension · AI cover letters
-                            </span>
-                        </Reveal>
-                        <Reveal delay={0.08}>
-                            <h1 className="mt-6 text-5xl md:text-6xl 2xl:text-7xl font-extrabold leading-[1.05] mb-6 [text-wrap:balance]">
-                                Never Lose Track<br />
-                                <span className="bg-gradient-to-r from-[#00FFA3] to-[#FFD93D] bg-clip-text text-transparent">
-                                    Of Your Dream Job
-                                </span>
-                            </h1>
-                        </Reveal>
-                        <Reveal delay={0.16}>
-                            <p className="text-lg md:text-xl text-[#8B92B0] max-w-xl mb-10 leading-relaxed">
-                                A simple, powerful Kanban board to organize your job applications.
-                                Track every opportunity from applied to offer in one clean dashboard.
-                            </p>
-                        </Reveal>
-                        <Reveal delay={0.24} className="flex flex-col sm:flex-row gap-4">
-                            <Link href="/login" className={primaryButton}>
-                                Get Started
-                                <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" aria-hidden="true" />
-                            </Link>
-                            <a
-                                href="#features"
-                                className="inline-flex items-center justify-center px-10 py-4 font-bold uppercase border-2 border-white/15 text-[#E8F0FF] hover:border-[#00FFA3] hover:text-[#00FFA3] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00FFA3]"
-                            >
-                                See Features
-                            </a>
-                        </Reveal>
-                    </div>
-
-                    {/* Many applications in, one offer out */}
-                    <Reveal delay={0.3} y={32} className="relative">
-                        <div className="pointer-events-none absolute inset-x-10 bottom-6 top-16 rounded-full bg-[#00FFA3]/10 blur-3xl" aria-hidden="true" />
-                        <HeroOfferScene />
-                    </Reveal>
-                </div>
-            </section>
-
-            <StatsGrid />
+            {/* Scroll story: applications fall into the bucket, features zoom in, one offer comes out */}
+            <ScrollStory />
 
             {/* About */}
             <section id="about" className="relative z-10 py-28 px-[5%] max-w-7xl mx-auto scroll-mt-24">
@@ -162,34 +63,6 @@ export default async function Home() {
                     <HeroBoardPreview />
                 </Reveal>
                 </div>
-            </section>
-
-            {/* Features */}
-            <section id="features" className="relative z-10 py-28 px-[5%] max-w-7xl mx-auto scroll-mt-24">
-                <Reveal>
-                    <h2 className="text-5xl md:text-6xl font-extrabold text-center mb-4">Everything You Need</h2>
-                    <p className="text-center text-[#8B92B0] text-xl mb-16 max-w-2xl mx-auto">
-                        Simple, focused features that actually help you land your next role.
-                    </p>
-                </Reveal>
-
-                <RevealGroup className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
-                    {/* Kanban and Table span two columns so the seven cards fill three full rows */}
-                    {features.map(({ icon: Icon, title, desc, wide }) => (
-                        <RevealItem
-                            key={title}
-                            className={`${wide ? "lg:col-span-2" : ""} group relative overflow-hidden bg-gradient-to-br from-[#0A0E27]/80 to-[#0A0E27]/40 border border-white/10 p-10 hover:border-[#00FFA3]/60 hover:-translate-y-1.5 transition-[border-color,transform] duration-300`}
-                        >
-                            <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-[#00FFA3] to-[#FFD93D] scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-left" />
-                            <div className="pointer-events-none absolute -right-16 -top-16 h-40 w-40 rounded-full bg-[#00FFA3]/0 blur-3xl transition-colors duration-500 group-hover:bg-[#00FFA3]/15" />
-                            <div className="mb-6 inline-flex h-14 w-14 items-center justify-center border border-[#00FFA3]/30 bg-[#00FFA3]/10 transition-transform duration-300 group-hover:scale-110">
-                                <Icon size={28} strokeWidth={1.5} className="text-[#00FFA3]" aria-hidden="true" />
-                            </div>
-                            <h3 className="text-2xl md:text-3xl font-bold mb-4">{title}</h3>
-                            <p className="text-[#8B92B0] leading-relaxed">{desc}</p>
-                        </RevealItem>
-                    ))}
-                </RevealGroup>
             </section>
 
             {/* AI Cover Letter */}
