@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { getServerSession } from 'next-auth';
 import { authOptions } from '@/lib/auth';
+import { Columns3, Move, NotebookPen, History, ExternalLink, Filter, Table2, Puzzle } from 'lucide-react';
 
 export default async function Home() {
     const session = await getServerSession(authOptions);
@@ -85,44 +86,44 @@ export default async function Home() {
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12">
                     {[
                         {
-                            icon: "📊",
+                            icon: <Columns3 size={40} strokeWidth={1.5} className="text-[#00FFA3]" aria-hidden="true" />,
                             title: "Kanban Board View",
                             desc: "Visualize your entire job search pipeline at a glance. Five customizable columns: Applied, Interview, Offer, Rejected and Withdrawn. Drag and drop cards between stages to track your progress effortlessly."
                         },
                         {
-                            icon: "🎯",
+                            icon: <Move size={40} strokeWidth={1.5} className="text-[#00FFA3]" aria-hidden="true" />,
                             title: "Drag & Drop",
                             desc: "Move applications between status columns with simple drag and drop. Update job status instantly by dragging cards to the appropriate column. No forms, no clicks—just natural, intuitive movement."
                         },
                         {
-                            icon: "📝",
+                            icon: <NotebookPen size={40} strokeWidth={1.5} className="text-[#00FFA3]" aria-hidden="true" />,
                             title: "Notes & Details",
                             desc: "Add notes to each application to track important details. Store company information, job titles, locations, and any other details you need. Keep everything in one place for easy reference."
                         },
                         {
-                            icon: "📅",
+                            icon: <History size={40} strokeWidth={1.5} className="text-[#00FFA3]" aria-hidden="true" />,
                             title: "Status History",
                             desc: "View complete history of status changes for every application. Track when you applied, when you got interviews, and see the full timeline of your job search journey. Never lose track of important dates."
                         },
                         {
-                            icon: "🔗",
+                            icon: <ExternalLink size={40} strokeWidth={1.5} className="text-[#00FFA3]" aria-hidden="true" />,
                             title: "Direct Job Links",
                             desc: "Save the source URL for each job posting. Click on the source to instantly open the original job listing in a new tab. Quick access to job descriptions whenever you need them for interview prep."
                         },
                         {
-                            icon: "🔍",
+                            icon: <Filter size={40} strokeWidth={1.5} className="text-[#00FFA3]" aria-hidden="true" />,
                             title: "Filter & Sort",
                             desc: "Filter applications by status, company, or applied date. Sort your jobs to find what you need quickly. Focus on specific companies or time periods with powerful filtering options."
                         },
                         {
-                            icon: "📋",
+                            icon: <Table2 size={40} strokeWidth={1.5} className="text-[#00FFA3]" aria-hidden="true" />,
                             title: "Table View",
                             desc: "Switch between Kanban board and a clean table view with a single click. The table view lets you see all your applications in a compact list with bulk selection and delete — perfect for quick reviews."
                         }
                     ].map((feature, i) => (
                         <div key={i} className="bg-gradient-to-br from-[#0A0E27]/80 to-[#0A0E27]/40 border border-white/10 p-12 relative overflow-hidden hover:border-[#00FFA3] hover:-translate-y-2 transition-all group">
                             <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-[#00FFA3] to-[#FFD93D] scale-x-0 group-hover:scale-x-100 transition-transform origin-left" />
-                            <div className="text-5xl mb-6">{feature.icon}</div>
+                            <div className="mb-6">{feature.icon}</div>
                             <h3 className="text-3xl font-bold mb-4">{feature.title}</h3>
                             <p className="text-[#8B92B0] leading-relaxed">{feature.desc}</p>
                         </div>
@@ -237,7 +238,7 @@ export default async function Home() {
                         <div className="flex-shrink-0 flex flex-col items-center gap-6">
                             <div className="w-48 h-48 bg-gradient-to-br from-[#0A0E27] to-[#0A0E27]/60 border-2 border-[#00FFA3]/40 flex items-center justify-center">
                                 <div className="text-center">
-                                    <div className="text-7xl mb-3">🧩</div>
+                                    <Puzzle size={64} strokeWidth={1.5} className="mx-auto mb-3 text-[#00FFA3]" aria-hidden="true" />
                                     <div className="text-[#00FFA3] font-bold text-sm uppercase tracking-widest">Extension</div>
                                 </div>
                             </div>

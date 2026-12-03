@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import ModalShell from "@/components/common/ModalShell";
 import { JobApplication, STATUSES, formatStatus } from "@/types/application";
 
 interface QuickEditModalProps {
@@ -57,11 +58,9 @@ export default function QuickEditModal({
         }
     };
 
-    if (!isOpen || !application) return null;
-
     return (
-        <div className="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4 z-50">
-            <div className="bg-white rounded-3xl shadow-2xl p-8 max-w-2xl w-full">
+        <ModalShell open={isOpen && !!application} panelClassName="bg-white rounded-3xl shadow-2xl p-8 max-w-2xl w-full">
+            {application && (<>
                 <h2 className="text-2xl font-light text-gray-800 mb-6">
                     Edit Application - {application.company}
                 </h2>
@@ -187,7 +186,7 @@ export default function QuickEditModal({
                         Save Changes
                     </button>
                 </div>
-            </div>
-        </div>
+            </>)}
+        </ModalShell>
     );
 }

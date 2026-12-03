@@ -18,6 +18,8 @@ import ExtensionPromoModal from "@/components/dashboard/ExtensionPromoModal";
 import CvSection from "@/components/dashboard/CvSection";
 import { Columns, List } from "lucide-react";
 import { useTheme } from "@/app/contexts/ThemeContext";
+import { AnimatePresence, motion } from "framer-motion";
+import { duration, ease, spring } from "@/lib/motion";
 
 export default function DashboardPage() {
     const { session, status, handleLogout, isLoading, isAuthenticated, accessToken } = useAuth();
@@ -179,33 +181,63 @@ export default function DashboardPage() {
                     }`}>
                         <button
                             onClick={() => setViewMode('kanban')}
-                            className={`flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium transition-all ${
+                            aria-pressed={viewMode === 'kanban'}
+                            className={`relative flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${
                                 viewMode === 'kanban'
-                                    ? 'bg-blue-600 text-white shadow-md'
+                                    ? 'text-white'
                                     : theme === 'dark'
                                         ? 'text-gray-300 hover:text-gray-100'
                                         : 'text-gray-600 hover:text-gray-900'
                             }`}
                         >
-                            <Columns size={16} />
-                            Kanban
+                            {/* One shared pill slides between the two buttons */}
+                            {viewMode === 'kanban' && (
+                                <motion.span
+                                    layoutId="view-toggle-pill"
+                                    className="absolute inset-0 rounded-full bg-blue-600 shadow-md"
+                                    transition={spring}
+                                />
+                            )}
+                            <span className="relative flex items-center gap-2">
+                                <Columns size={16} aria-hidden="true" />
+                                Kanban
+                            </span>
                         </button>
                         <button
                             onClick={() => setViewMode('table')}
-                            className={`flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium transition-all ${
+                            aria-pressed={viewMode === 'table'}
+                            className={`relative flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${
                                 viewMode === 'table'
-                                    ? 'bg-blue-600 text-white shadow-md'
+                                    ? 'text-white'
                                     : theme === 'dark'
                                         ? 'text-gray-300 hover:text-gray-100'
                                         : 'text-gray-600 hover:text-gray-900'
                             }`}
                         >
-                            <List size={16} />
-                            Table
+                            {/* One shared pill slides between the two buttons */}
+                            {viewMode === 'table' && (
+                                <motion.span
+                                    layoutId="view-toggle-pill"
+                                    className="absolute inset-0 rounded-full bg-blue-600 shadow-md"
+                                    transition={spring}
+                                />
+                            )}
+                            <span className="relative flex items-center gap-2">
+                                <List size={16} aria-hidden="true" />
+                                Table
+                            </span>
                         </button>
                     </div>
                 </ControlsBar>
 
+                {/* Crossfade between Kanban and Table */}
+                <AnimatePresence mode="wait" initial={false}>
+                <motion.div
+                    key={viewMode}
+                    initial={{ opacity: 0, y: 6 }}
+                    animate={{ opacity: 1, y: 0, transition: { duration: duration.base, ease: ease.out } }}
+                    exit={{ opacity: 0, transition: { duration: duration.fast, ease: ease.in } }}
+                >
                 {/* Kanban View */}
                 {viewMode === 'kanban' && (
                     <ApplicationKanban
@@ -231,6 +263,8 @@ export default function DashboardPage() {
                         onViewHistory={handleViewHistory}
                     />
                 )}
+                </motion.div>
+                </AnimatePresence>
 
                 {/* Add Application Modal */}
                 <AddApplicationModal
@@ -313,6 +347,14 @@ export default function DashboardPage() {
                 
                 .animate-twinkle-slow {
                     animation: twinkle-slow 4s ease-in-out infinite;
+                }
+
+                /* Endless background motion stops for users who ask the OS for reduced motion */
+                @media (prefers-reduced-motion: reduce) {
+                    .animate-float, .animate-float-delayed, .animate-float-slow,
+                    .animate-twinkle, .animate-twinkle-delayed, .animate-twinkle-slow {
+                        animation: none;
+                    }
                 }
             `}</style>
         </div>

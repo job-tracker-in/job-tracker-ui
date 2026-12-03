@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import ModalShell from "@/components/common/ModalShell";
+import { Puzzle } from "lucide-react";
 
 const EXTENSION_URL = "https://chromewebstore.google.com/detail/job-tracker-extension/gmpcfhjnmladcmlnpemnegmiddeebdce";
 const PROMO_DISMISSED_KEY = "extension_promo_dismissed";
@@ -21,19 +23,16 @@ export default function ExtensionPromoModal() {
         setShow(false);
     };
 
-    if (!show) return null;
-
     return (
-        <div className="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4 z-50">
-            <div className="bg-white rounded-3xl shadow-2xl max-w-md w-full overflow-hidden">
+        <ModalShell open={show} panelClassName="bg-white rounded-3xl shadow-2xl max-w-md w-full overflow-hidden">
                 {/* Top accent bar */}
                 <div className="h-1.5 bg-gradient-to-r from-emerald-400 to-teal-500" />
 
                 <div className="p-8">
                     {/* Icon + badge */}
                     <div className="flex items-center gap-3 mb-5">
-                        <div className="w-14 h-14 bg-gradient-to-br from-emerald-50 to-teal-100 rounded-2xl flex items-center justify-center text-3xl flex-shrink-0">
-                            🧩
+                        <div className="w-14 h-14 bg-gradient-to-br from-emerald-50 to-teal-100 rounded-2xl flex items-center justify-center flex-shrink-0">
+                            <Puzzle size={28} className="text-emerald-600" aria-hidden="true" />
                         </div>
                         <div>
                             <span className="inline-block bg-emerald-100 text-emerald-700 text-xs font-bold uppercase tracking-widest px-2.5 py-1 rounded-full mb-1">
@@ -82,7 +81,6 @@ export default function ExtensionPromoModal() {
                         </button>
                     </div>
                 </div>
-            </div>
-        </div>
+        </ModalShell>
     );
 }

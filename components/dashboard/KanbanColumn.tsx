@@ -3,6 +3,8 @@
 import { JobApplication } from "@/types/application";
 import KanbanCard from "./KanbanCard";
 import { useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import { listItem } from "@/lib/motion";
 
 interface KanbanColumnProps {
     title: string;
@@ -77,22 +79,39 @@ export default function KanbanColumn({
             {/* Column Header */}
             <div className={`flex items-center justify-between mb-3 pb-2 border-b-2 ${color}`}>
                 <h3 className="font-semibold text-sm text-gray-900">{title}</h3>
-                <span className="text-xs font-medium text-gray-500 bg-white px-2 py-0.5 rounded-full border border-gray-300">
+                <motion.span
+                    key={applications.length}
+                    initial={{ scale: 0.8, opacity: 0.4 }}
+                    animate={{ scale: 1, opacity: 1 }}
+                    className="text-xs font-medium text-gray-500 bg-white px-2 py-0.5 rounded-full border border-gray-300 tabular-nums"
+                    aria-label={`${applications.length} applications`}
+                >
                     {applications.length}
-                </span>
+                </motion.span>
             </div>
 
             {/* Cards in Column */}
             <div className="space-y-2 max-h-[calc(100vh-400px)] overflow-y-auto">
-                {applications.map((app) => (
-                    <KanbanCard
-                        key={app.id}
-                        application={app}
-                        onUpdate={onUpdate}
-                        onQuickEdit={() => onQuickEdit(app)}
-                        onViewHistory={onViewHistory}
-                    />
-                ))}
+                {/* initial={false}: no entrance on first render; cards animate when they move between columns */}
+                <AnimatePresence initial={false} mode="popLayout">
+                    {applications.map((app) => (
+                        <motion.div
+                            key={app.id}
+                            layout="position"
+                            variants={listItem}
+                            initial="hidden"
+                            animate="visible"
+                            exit="exit"
+                        >
+                            <KanbanCard
+                                application={app}
+                                onUpdate={onUpdate}
+                                onQuickEdit={() => onQuickEdit(app)}
+                                onViewHistory={onViewHistory}
+                            />
+                        </motion.div>
+                    ))}
+                </AnimatePresence>
 
                 {/* Empty State */}
                 {applications.length === 0 && (

@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { JobApplication, STATUSES, formatStatus } from "@/types/application";
 import StatusBadge from "@/components/common/StatusBadge";
-import { ExternalLink, Mail } from "lucide-react";
+import { ExternalLink, Mail, Pencil, Check, X } from "lucide-react";
 
 interface ApplicationRowProps {
     application: JobApplication;
@@ -64,10 +64,11 @@ export default function ApplicationRow({
             <td className="p-4">
                 <button
                     onClick={onQuickEdit}
-                    className="px-3 py-1.5 bg-blue-100 hover:bg-blue-200 text-blue-700 rounded-lg text-xs font-medium transition-all"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-blue-100 hover:bg-blue-200 text-blue-700 rounded-lg text-xs font-medium transition-all cursor-pointer active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
                     title="Quick Edit"
                 >
-                    ✏️ Edit
+                    <Pencil size={12} aria-hidden="true" />
+                    Edit
                 </button>
             </td>
             <td className="p-4 text-sm text-gray-800 font-medium">
@@ -113,15 +114,19 @@ export default function ApplicationRow({
                         </select>
                         <button
                             onClick={saveEdit}
-                            className="px-2 py-1 bg-green-500 text-white rounded text-xs hover:bg-green-600"
+                            className="px-2 py-1 bg-green-500 text-white rounded text-xs hover:bg-green-600 cursor-pointer"
+                            aria-label="Save"
+                            title="Save"
                         >
-                            ✓
+                            <Check size={14} aria-hidden="true" />
                         </button>
                         <button
                             onClick={cancelEditing}
-                            className="px-2 py-1 bg-gray-500 text-white rounded text-xs hover:bg-gray-600"
+                            className="px-2 py-1 bg-gray-500 text-white rounded text-xs hover:bg-gray-600 cursor-pointer"
+                            aria-label="Cancel"
+                            title="Cancel"
                         >
-                            ✕
+                            <X size={14} aria-hidden="true" />
                         </button>
                     </div>
                 ) : (
@@ -209,15 +214,19 @@ export default function ApplicationRow({
                         <div className="flex flex-col gap-1">
                             <button
                                 onClick={saveEdit}
-                                className="px-2 py-1 bg-green-500 text-white rounded text-xs hover:bg-green-600"
+                                className="px-2 py-1 bg-green-500 text-white rounded text-xs hover:bg-green-600 cursor-pointer"
+                                aria-label="Save notes"
+                                title="Save"
                             >
-                                ✓
+                                <Check size={14} aria-hidden="true" />
                             </button>
                             <button
                                 onClick={cancelEditing}
-                                className="px-2 py-1 bg-gray-500 text-white rounded text-xs hover:bg-gray-600"
+                                className="px-2 py-1 bg-gray-500 text-white rounded text-xs hover:bg-gray-600 cursor-pointer"
+                                aria-label="Cancel editing notes"
+                                title="Cancel"
                             >
-                                ✕
+                                <X size={14} aria-hidden="true" />
                             </button>
                         </div>
                     </div>

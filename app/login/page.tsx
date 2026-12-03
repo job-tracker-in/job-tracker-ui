@@ -4,6 +4,8 @@ import { signIn, useSession } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import { useState, useEffect } from "react";
 import { LogIn, KeyRound, Loader2 } from "lucide-react";
+import { motion } from "framer-motion";
+import { fadeUp, stagger } from "@/lib/motion";
 
 export default function LoginPage() {
     const [isSigningIn, setIsSigningIn] = useState(false)
@@ -47,38 +49,46 @@ export default function LoginPage() {
             </div>
 
             {/* Login Card */}
-            <div className="relative bg-slate-800/40 backdrop-blur-xl rounded-3xl shadow-2xl p-8 sm:p-10 w-full max-w-md border border-slate-700/50 transform hover:scale-[1.02] transition-transform duration-300">
-                <div className="flex justify-center mb-6">
+            <motion.div
+                className="relative bg-slate-800/40 backdrop-blur-xl rounded-3xl shadow-2xl p-8 sm:p-10 w-full max-w-md border border-slate-700/50"
+                variants={stagger}
+                initial="hidden"
+                animate="visible"
+            >
+                <motion.div variants={fadeUp} className="flex justify-center mb-6">
                     <div className="w-16 h-16 bg-gradient-to-br from-cyan-400 to-emerald-400 rounded-2xl flex items-center justify-center shadow-lg shadow-cyan-500/30 border border-cyan-300/20">
-                        <KeyRound className="w-8 h-8 text-gray-900" strokeWidth={2} />
+                        <KeyRound className="w-8 h-8 text-gray-900" strokeWidth={2} aria-hidden="true" />
                     </div>
-                </div>
-                <div className="text-center mb-8">
+                </motion.div>
+                <motion.div variants={fadeUp} className="text-center mb-8">
                     <h1 className="text-4xl sm:text-5xl font-light text-white tracking-widest mb-2 drop-shadow-lg">
                         WELCOME
                     </h1>
                     <p className="text-slate-300 text-sm sm:text-base font-light tracking-wide">
                         Please sign in to continue
                     </p>
-                </div>
-                <button
+                </motion.div>
+                <motion.button
+                    variants={fadeUp}
+                    whileTap={isSigningIn ? undefined : { scale: 0.97 }}
                     onClick={handleSignIn}
                     disabled={isSigningIn}
-                    className="w-full py-3.5 bg-gradient-to-r from-cyan-400 to-emerald-400 hover:from-cyan-300 hover:to-emerald-300 text-gray-900 rounded-full font-semibold transition-all duration-300 shadow-xl shadow-cyan-500/20 hover:shadow-2xl hover:shadow-cyan-500/30 transform hover:-translate-y-1 disabled:opacity-70 disabled:cursor-not-allowed disabled:hover:transform-none flex items-center justify-center gap-2 group"
+                    aria-busy={isSigningIn}
+                    className="w-full py-3.5 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900 bg-gradient-to-r from-cyan-400 to-emerald-400 hover:from-cyan-300 hover:to-emerald-300 text-gray-900 rounded-full font-semibold transition-all duration-300 shadow-xl shadow-cyan-500/20 hover:shadow-2xl hover:shadow-cyan-500/30 transform hover:-translate-y-1 disabled:opacity-70 disabled:cursor-not-allowed disabled:hover:transform-none flex items-center justify-center gap-2 group"
                 >
                     {isSigningIn ? (
                         <>
-                            <Loader2 className="w-5 h-5 animate-spin" />
+                            <Loader2 className="w-5 h-5 animate-spin" aria-hidden="true" />
                             Signing In...
                         </>
                     ) : (
                         <>
-                            <LogIn className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+                            <LogIn className="w-5 h-5 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
                             Sign in with Google
                         </>
                     )}
-                </button>
-                <div className="mt-6 text-center space-y-3">
+                </motion.button>
+                <motion.div variants={fadeUp} className="mt-6 text-center space-y-3">
                     <p className="text-slate-500 text-xs">
                         Secure authentication powered by Keycloak
                     </p>
@@ -91,8 +101,8 @@ export default function LoginPage() {
                             Contact us at jobapplicationtracker09@gmail.com
                         </a>
                     </div>
-                </div>
-            </div>
+                </motion.div>
+            </motion.div>
 
             <div className="absolute bottom-4 sm:bottom-6 text-center w-full px-4">
                 <p className="text-slate-500 text-sm font-light tracking-wide">
@@ -113,6 +123,10 @@ export default function LoginPage() {
         .animate-twinkle { animation: twinkle 2s ease-in-out infinite; }
         .animate-twinkle-delayed { animation: twinkle-delayed 3s ease-in-out infinite; }
         .animate-twinkle-slow { animation: twinkle-slow 4s ease-in-out infinite; }
+        @media (prefers-reduced-motion: reduce) {
+          .animate-float, .animate-float-delayed, .animate-float-slow,
+          .animate-twinkle, .animate-twinkle-delayed, .animate-twinkle-slow { animation: none; }
+        }
       `}</style>
         </div>
     )

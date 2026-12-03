@@ -1,6 +1,8 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import ModalShell from "@/components/common/ModalShell";
+import { Puzzle } from "lucide-react";
 import { STATUSES, formatStatus, FormData } from "@/types/application";
 
 const EXTENSION_URL = "https://chromewebstore.google.com/detail/job-tracker-extension/gmpcfhjnmladcmlnpemnegmiddeebdce";
@@ -70,16 +72,13 @@ export default function AddApplicationModal({
         }
     };
 
-    if (!isOpen) return null;
-
     return (
-        <div className="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4 z-50">
-            <div className="bg-white rounded-3xl shadow-2xl p-8 max-w-2xl w-full max-h-[90vh] overflow-y-auto">
+        <ModalShell open={isOpen} panelClassName="bg-white rounded-3xl shadow-2xl p-8 max-w-2xl w-full max-h-[90vh] overflow-y-auto">
                 <h2 className="text-2xl font-light text-gray-800 mb-4">Add Job Application</h2>
 
                 {showExtensionBanner && (
                     <div className="mb-6 bg-gradient-to-r from-emerald-50 to-teal-50 border border-emerald-200 rounded-2xl p-4 flex items-start gap-4">
-                        <div className="text-3xl flex-shrink-0">🧩</div>
+                        <Puzzle size={28} className="flex-shrink-0 text-emerald-600" aria-hidden="true" />
                         <div className="flex-1 min-w-0">
                             <p className="text-sm font-semibold text-emerald-800 mb-0.5">Skip the manual entry!</p>
                             <p className="text-sm text-emerald-700 leading-snug">
@@ -269,7 +268,6 @@ export default function AddApplicationModal({
                         </button>
                     </div>
                 </form>
-            </div>
-        </div>
+        </ModalShell>
     );
 }

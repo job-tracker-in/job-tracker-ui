@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import ModalShell from "@/components/common/ModalShell";
 import { X, Clock, FileText, TrendingUp } from "lucide-react";
 import { ApplicationHistoryResponse } from "@/types/application";
 import { formatStatus } from "@/types/application";
@@ -61,11 +62,8 @@ export default function ApplicationHistoryModal({
         return statusColors[status] || 'bg-gray-100 text-gray-700 border-gray-300';
     };
 
-    if (!isOpen) return null;
-
     return (
-        <div className="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-50 p-4">
-            <div className="bg-white rounded-2xl shadow-2xl max-w-3xl w-full max-h-[90vh] overflow-hidden">
+        <ModalShell open={isOpen} panelClassName="bg-white rounded-2xl shadow-2xl max-w-3xl w-full max-h-[90vh] overflow-hidden">
                 {/* Header */}
                 <div className="bg-gradient-to-r from-blue-500 to-blue-600 text-white p-6">
                     <div className="flex justify-between items-start">
@@ -182,7 +180,6 @@ export default function ApplicationHistoryModal({
                         Close
                     </button>
                 </div>
-            </div>
-        </div>
+        </ModalShell>
     );
 }
