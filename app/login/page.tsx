@@ -1,6 +1,6 @@
 "use client";
 
-import { createClient } from '@/lib/supabase/client'
+import { signIn, useSession } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import { useState, useEffect } from "react";
 import { LogIn, KeyRound, Loader2 } from "lucide-react";
@@ -8,22 +8,21 @@ import { LogIn, KeyRound, Loader2 } from "lucide-react";
 export default function LoginPage() {
     const [isSigningIn, setIsSigningIn] = useState(false)
     const router = useRouter()
-    const supabase = createClient()
+    const { status } = useSession()
 
     useEffect(() => {
-        supabase.auth.getSession().then(({ data: { session } }) => {
-            if (session) router.replace('/dashboard')
-        })
-    }, [])
+        if (status === 'authenticated') router.replace('/dashboard')
+    }, [status, router])
 
     const handleSignIn = async () => {
         setIsSigningIn(true)
-        await supabase.auth.signInWithOAuth({
-            provider: 'google',
-            options: {
-                redirectTo: `${window.location.origin}/auth/callback`,
-            },
-        })
+        try {
+            // kc_idp_hint skips Keycloak's own login page and goes straight to Google
+            await signIn('keycloak', { callbackUrl: '/dashboard' }, { kc_idp_hint: 'google' })
+        } catch (error) {
+            console.error('Sign in error:', error)
+            setIsSigningIn(false)
+        }
     }
 
     return (
@@ -81,7 +80,7 @@ export default function LoginPage() {
                 </button>
                 <div className="mt-6 text-center space-y-3">
                     <p className="text-slate-500 text-xs">
-                        Secure authentication powered by Supabase
+                        Secure authentication powered by Keycloak
                     </p>
                     <div className="pt-3 border-t border-slate-700">
                         <p className="text-slate-400 text-sm mb-1">Need help?</p>
