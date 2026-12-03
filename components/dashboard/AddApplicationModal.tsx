@@ -1,6 +1,8 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import ModalShell from "@/components/common/ModalShell";
+import { Puzzle } from "lucide-react";
 import { STATUSES, formatStatus, FormData } from "@/types/application";
 
 const EXTENSION_URL = "https://chromewebstore.google.com/detail/job-tracker-extension/gmpcfhjnmladcmlnpemnegmiddeebdce";
@@ -70,16 +72,13 @@ export default function AddApplicationModal({
         }
     };
 
-    if (!isOpen) return null;
-
     return (
-        <div className="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4 z-50">
-            <div className="bg-white rounded-3xl shadow-2xl p-8 max-w-2xl w-full max-h-[90vh] overflow-y-auto">
-                <h2 className="text-2xl font-light text-gray-800 mb-4">Add Job Application</h2>
+        <ModalShell open={isOpen} panelClassName="bg-white dark:bg-slate-900 rounded-3xl shadow-2xl p-8 max-w-2xl w-full max-h-[90vh] overflow-y-auto">
+                <h2 className="text-2xl font-light text-gray-800 dark:text-slate-200 mb-4">Add Job Application</h2>
 
                 {showExtensionBanner && (
                     <div className="mb-6 bg-gradient-to-r from-emerald-50 to-teal-50 border border-emerald-200 rounded-2xl p-4 flex items-start gap-4">
-                        <div className="text-3xl flex-shrink-0">🧩</div>
+                        <Puzzle size={28} className="flex-shrink-0 text-emerald-600" aria-hidden="true" />
                         <div className="flex-1 min-w-0">
                             <p className="text-sm font-semibold text-emerald-800 mb-0.5">Skip the manual entry!</p>
                             <p className="text-sm text-emerald-700 leading-snug">
@@ -119,57 +118,57 @@ export default function AddApplicationModal({
                 <form onSubmit={handleSubmit} className="space-y-4">
                     <div className="grid grid-cols-2 gap-4">
                         <div>
-                            <label className="block text-sm font-medium text-gray-700 mb-2">Company *</label>
+                            <label className="block text-sm font-medium text-gray-700 dark:text-slate-300 mb-2">Company *</label>
                             <input
                                 type="text"
                                 required
                                 value={formData.company}
                                 onChange={(e) => setFormData({...formData, company: e.target.value})}
-                                className="w-full px-4 py-2 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-400 text-gray-900"
+                                className="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-slate-600 focus:outline-none focus:ring-2 focus:ring-blue-400 text-gray-900 dark:text-slate-100"
                             />
                         </div>
 
                         <div>
-                            <label className="block text-sm font-medium text-gray-700 mb-2">Location *</label>
+                            <label className="block text-sm font-medium text-gray-700 dark:text-slate-300 mb-2">Location *</label>
                             <input
                                 type="text"
                                 required
                                 value={formData.location}
                                 onChange={(e) => setFormData({...formData, location: e.target.value})}
-                                className="w-full px-4 py-2 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-400 text-gray-900"
+                                className="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-slate-600 focus:outline-none focus:ring-2 focus:ring-blue-400 text-gray-900 dark:text-slate-100"
                                 placeholder="e.g., USA, Germany"
                             />
                         </div>
 
                         <div>
-                            <label className="block text-sm font-medium text-gray-700 mb-2">Job Title *</label>
+                            <label className="block text-sm font-medium text-gray-700 dark:text-slate-300 mb-2">Job Title *</label>
                             <input
                                 type="text"
                                 required
                                 value={formData.jobTitle}
                                 onChange={(e) => setFormData({...formData, jobTitle: e.target.value})}
-                                className="w-full px-4 py-2 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-400 text-gray-900"
+                                className="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-slate-600 focus:outline-none focus:ring-2 focus:ring-blue-400 text-gray-900 dark:text-slate-100"
                             />
                         </div>
 
                         <div>
-                            <label className="block text-sm font-medium text-gray-700 mb-2">Source *</label>
+                            <label className="block text-sm font-medium text-gray-700 dark:text-slate-300 mb-2">Source *</label>
                             <input
                                 type="text"
                                 required
                                 value={formData.source}
                                 onChange={(e) => setFormData({...formData, source: e.target.value})}
-                                className="w-full px-4 py-2 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-400 text-gray-900"
+                                className="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-slate-600 focus:outline-none focus:ring-2 focus:ring-blue-400 text-gray-900 dark:text-slate-100"
                                 placeholder="LinkedIn, Indeed, etc."
                             />
                         </div>
 
                         <div>
-                            <label className="block text-sm font-medium text-gray-700 mb-2">Status *</label>
+                            <label className="block text-sm font-medium text-gray-700 dark:text-slate-300 mb-2">Status *</label>
                             <select
                                 value={formData.status}
                                 onChange={(e) => setFormData({...formData, status: e.target.value})}
-                                className="w-full px-4 py-2 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-400 text-gray-900"
+                                className="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-slate-600 focus:outline-none focus:ring-2 focus:ring-blue-400 text-gray-900 dark:text-slate-100"
                             >
                                 {STATUSES.map(s => (
                                     <option key={s} value={s}>{formatStatus(s)}</option>
@@ -178,77 +177,77 @@ export default function AddApplicationModal({
                         </div>
 
                         <div>
-                            <label className="block text-sm font-medium text-gray-700 mb-2">Applied Date *</label>
+                            <label className="block text-sm font-medium text-gray-700 dark:text-slate-300 mb-2">Applied Date *</label>
                             <input
                                 type="date"
                                 required
                                 value={formData.appliedDate}
                                 onChange={(e) => setFormData({...formData, appliedDate: e.target.value})}
-                                className="w-full px-4 py-2 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-400 text-gray-900"
+                                className="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-slate-600 focus:outline-none focus:ring-2 focus:ring-blue-400 text-gray-900 dark:text-slate-100"
                             />
                         </div>
                     </div>
 
                     <div>
-                        <label className="block text-sm font-medium text-gray-700 mb-2">Job URL</label>
+                        <label className="block text-sm font-medium text-gray-700 dark:text-slate-300 mb-2">Job URL</label>
                         <input
                             type="url"
                             value={formData.jobUrl}
                             onChange={(e) => setFormData({...formData, jobUrl: e.target.value})}
-                            className="w-full px-4 py-2 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-400 text-gray-900"
+                            className="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-slate-600 focus:outline-none focus:ring-2 focus:ring-blue-400 text-gray-900 dark:text-slate-100"
                             placeholder="https://example.com/job-posting"
                         />
                     </div>
 
                     <div className="grid grid-cols-2 gap-4">
                         <div>
-                            <label className="block text-sm font-medium text-gray-700 mb-2">Interview Date</label>
+                            <label className="block text-sm font-medium text-gray-700 dark:text-slate-300 mb-2">Interview Date</label>
                             <input
                                 type="date"
                                 value={formData.interviewDate}
                                 onChange={(e) => setFormData({...formData, interviewDate: e.target.value})}
-                                className="w-full px-4 py-2 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-400 text-gray-900"
+                                className="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-slate-600 focus:outline-none focus:ring-2 focus:ring-blue-400 text-gray-900 dark:text-slate-100"
                             />
                         </div>
                         <div>
-                            <label className="block text-sm font-medium text-gray-700 mb-2">Salary / Compensation</label>
+                            <label className="block text-sm font-medium text-gray-700 dark:text-slate-300 mb-2">Salary / Compensation</label>
                             <input
                                 type="text"
                                 value={formData.salary}
                                 onChange={(e) => setFormData({...formData, salary: e.target.value})}
-                                className="w-full px-4 py-2 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-400 text-gray-900"
+                                className="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-slate-600 focus:outline-none focus:ring-2 focus:ring-blue-400 text-gray-900 dark:text-slate-100"
                                 placeholder="e.g. $120k, €80k/yr"
                             />
                         </div>
                         <div>
-                            <label className="block text-sm font-medium text-gray-700 mb-2">Recruiter Name</label>
+                            <label className="block text-sm font-medium text-gray-700 dark:text-slate-300 mb-2">Recruiter Name</label>
                             <input
                                 type="text"
                                 value={formData.recruiterName}
                                 onChange={(e) => setFormData({...formData, recruiterName: e.target.value})}
-                                className="w-full px-4 py-2 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-400 text-gray-900"
+                                className="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-slate-600 focus:outline-none focus:ring-2 focus:ring-blue-400 text-gray-900 dark:text-slate-100"
                                 placeholder="Jane Smith"
                             />
                         </div>
                         <div>
-                            <label className="block text-sm font-medium text-gray-700 mb-2">Recruiter Email</label>
+                            <label className="block text-sm font-medium text-gray-700 dark:text-slate-300 mb-2">Recruiter Email</label>
                             <input
                                 type="email"
                                 value={formData.recruiterEmail}
                                 onChange={(e) => setFormData({...formData, recruiterEmail: e.target.value})}
-                                className="w-full px-4 py-2 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-400 text-gray-900"
+                                className="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-slate-600 focus:outline-none focus:ring-2 focus:ring-blue-400 text-gray-900 dark:text-slate-100"
                                 placeholder="jane@company.com"
                             />
                         </div>
                     </div>
 
                     <div>
-                        <label className="block text-sm font-medium text-gray-700 mb-2">Notes</label>
+                        <label className="block text-sm font-medium text-gray-700 dark:text-slate-300 mb-2">Notes</label>
                         <textarea
                             value={formData.notes}
                             onChange={(e) => setFormData({...formData, notes: e.target.value})}
                             rows={3}
-                            className="w-full px-4 py-2 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-400 text-gray-900"
+                            className="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-slate-600 focus:outline-none focus:ring-2 focus:ring-blue-400 text-gray-900 dark:text-slate-100"
                             placeholder="Add any notes about this application..."
                         />
                     </div>
@@ -257,7 +256,7 @@ export default function AddApplicationModal({
                         <button
                             type="button"
                             onClick={onClose}
-                            className="px-6 py-2.5 bg-gray-200 hover:bg-gray-300 text-gray-800 rounded-full font-medium transition-all"
+                            className="px-6 py-2.5 bg-gray-200 dark:bg-slate-700 hover:bg-gray-300 text-gray-800 dark:text-slate-200 rounded-full font-medium transition-all"
                         >
                             Cancel
                         </button>
@@ -269,7 +268,6 @@ export default function AddApplicationModal({
                         </button>
                     </div>
                 </form>
-            </div>
-        </div>
+        </ModalShell>
     );
 }

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import ModalShell from "@/components/common/ModalShell";
 import { X, Clock, FileText, TrendingUp } from "lucide-react";
 import { ApplicationHistoryResponse } from "@/types/application";
 import { formatStatus } from "@/types/application";
@@ -56,16 +57,13 @@ export default function ApplicationHistoryModal({
             INTERVIEW: 'bg-purple-100 text-purple-700 border-purple-300',
             OFFER: 'bg-green-100 text-green-700 border-green-300',
             REJECTED: 'bg-red-100 text-red-700 border-red-300',
-            WITHDRAWN: 'bg-gray-100 text-gray-700 border-gray-300',
+            WITHDRAWN: 'bg-gray-100 dark:bg-slate-800 text-gray-700 dark:text-slate-300 border-gray-300 dark:border-slate-600',
         };
-        return statusColors[status] || 'bg-gray-100 text-gray-700 border-gray-300';
+        return statusColors[status] || 'bg-gray-100 dark:bg-slate-800 text-gray-700 dark:text-slate-300 border-gray-300 dark:border-slate-600';
     };
 
-    if (!isOpen) return null;
-
     return (
-        <div className="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-50 p-4">
-            <div className="bg-white rounded-2xl shadow-2xl max-w-3xl w-full max-h-[90vh] overflow-hidden">
+        <ModalShell open={isOpen} panelClassName="bg-white dark:bg-slate-900 rounded-2xl shadow-2xl max-w-3xl w-full max-h-[90vh] overflow-hidden">
                 {/* Header */}
                 <div className="bg-gradient-to-r from-blue-500 to-blue-600 text-white p-6">
                     <div className="flex justify-between items-start">
@@ -96,10 +94,10 @@ export default function ApplicationHistoryModal({
                     ) : historyData ? (
                         <div className="space-y-6">
                             {/* Current Status */}
-                            <div className="bg-blue-50 border border-blue-200 rounded-xl p-4">
+                            <div className="bg-blue-50 dark:bg-blue-500/10 border border-blue-200 rounded-xl p-4">
                                 <div className="flex items-center gap-2 mb-2">
                                     <TrendingUp size={20} className="text-blue-600" />
-                                    <h3 className="font-semibold text-gray-900">Current Status</h3>
+                                    <h3 className="font-semibold text-gray-900 dark:text-slate-100">Current Status</h3>
                                 </div>
                                 <span className={`inline-block px-3 py-1 rounded-full text-sm font-medium border ${getStatusColor(historyData.currentStatus)}`}>
                                     {formatStatus(historyData.currentStatus)}
@@ -108,8 +106,8 @@ export default function ApplicationHistoryModal({
 
                             {/* Timeline */}
                             <div>
-                                <h3 className="font-semibold text-gray-900 mb-4 flex items-center gap-2">
-                                    <Clock size={20} className="text-gray-600" />
+                                <h3 className="font-semibold text-gray-900 dark:text-slate-100 mb-4 flex items-center gap-2">
+                                    <Clock size={20} className="text-gray-600 dark:text-slate-400" />
                                     Change History
                                 </h3>
 
@@ -118,14 +116,14 @@ export default function ApplicationHistoryModal({
                                         {historyData.history.map((item, index) => (
                                             <div
                                                 key={item.id}
-                                                className="relative pl-8 pb-6 border-l-2 border-gray-200 last:border-l-0 last:pb-0"
+                                                className="relative pl-8 pb-6 border-l-2 border-gray-200 dark:border-slate-700 last:border-l-0 last:pb-0"
                                             >
                                                 {/* Timeline dot */}
                                                 <div className="absolute left-[-9px] top-0 w-4 h-4 rounded-full bg-blue-600 border-4 border-white"></div>
 
-                                                <div className="bg-gray-50 rounded-xl p-4 border border-gray-200">
+                                                <div className="bg-gray-50 dark:bg-slate-800/50 rounded-xl p-4 border border-gray-200 dark:border-slate-700">
                                                     {/* Date */}
-                                                    <div className="text-sm text-gray-500 mb-2">
+                                                    <div className="text-sm text-gray-500 dark:text-slate-400 mb-2">
                                                         {formatDate(item.updatedDate)}
                                                     </div>
 
@@ -134,7 +132,7 @@ export default function ApplicationHistoryModal({
                                                         <span className={`px-3 py-1 rounded-full text-sm font-medium border ${getStatusColor(item.oldStatus)}`}>
                                                             {formatStatus(item.oldStatus)}
                                                         </span>
-                                                        <span className="text-gray-400">→</span>
+                                                        <span className="text-gray-400 dark:text-slate-500">→</span>
                                                         <span className={`px-3 py-1 rounded-full text-sm font-medium border ${getStatusColor(item.newStatus)}`}>
                                                             {formatStatus(item.newStatus)}
                                                         </span>
@@ -144,8 +142,8 @@ export default function ApplicationHistoryModal({
                                                     {item.notes && (
                                                         <div className="mt-2">
                                                             <div className="flex items-start gap-2">
-                                                                <FileText size={16} className="text-gray-400 mt-1 flex-shrink-0" />
-                                                                <p className="text-sm text-gray-700">{item.notes}</p>
+                                                                <FileText size={16} className="text-gray-400 dark:text-slate-500 mt-1 flex-shrink-0" />
+                                                                <p className="text-sm text-gray-700 dark:text-slate-300">{item.notes}</p>
                                                             </div>
                                                         </div>
                                                     )}
@@ -154,7 +152,7 @@ export default function ApplicationHistoryModal({
                                         ))}
                                     </div>
                                 ) : (
-                                    <div className="text-center py-8 text-gray-500">
+                                    <div className="text-center py-8 text-gray-500 dark:text-slate-400">
                                         <FileText size={48} className="mx-auto mb-3 text-gray-300" />
                                         <p>No history available</p>
                                     </div>
@@ -162,27 +160,26 @@ export default function ApplicationHistoryModal({
                             </div>
 
                             {/* Created Date */}
-                            <div className="text-sm text-gray-500 text-center pt-4 border-t border-gray-200">
+                            <div className="text-sm text-gray-500 dark:text-slate-400 text-center pt-4 border-t border-gray-200 dark:border-slate-700">
                                 Application created on {formatDate(historyData.createdDate)}
                             </div>
                         </div>
                     ) : (
-                        <div className="text-center py-12 text-gray-500">
+                        <div className="text-center py-12 text-gray-500 dark:text-slate-400">
                             <p>Unable to load history</p>
                         </div>
                     )}
                 </div>
 
                 {/* Footer */}
-                <div className="bg-gray-50 px-6 py-4 border-t border-gray-200">
+                <div className="bg-gray-50 dark:bg-slate-800/50 px-6 py-4 border-t border-gray-200 dark:border-slate-700">
                     <button
                         onClick={onClose}
-                        className="w-full bg-gray-200 hover:bg-gray-300 text-gray-700 font-medium py-2 px-4 rounded-lg transition-colors"
+                        className="w-full bg-gray-200 dark:bg-slate-700 hover:bg-gray-300 text-gray-700 dark:text-slate-300 font-medium py-2 px-4 rounded-lg transition-colors"
                     >
                         Close
                     </button>
                 </div>
-            </div>
-        </div>
+        </ModalShell>
     );
 }

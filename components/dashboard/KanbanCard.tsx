@@ -1,6 +1,7 @@
 "use client";
 
 import { JobApplication } from "@/types/application";
+import { statusMeta } from "@/lib/status";
 import { useState, useRef } from "react";
 import {
     Building2,
@@ -69,7 +70,7 @@ export default function KanbanCard({
             draggable
             onDragStart={handleDragStart}
             onDragEnd={handleDragEnd}
-            className={`bg-white rounded-lg p-3 border border-gray-200 hover:shadow-md transition-all cursor-move ${
+            className={`bg-white dark:bg-slate-900 rounded-lg p-3 border border-gray-200 dark:border-slate-700 border-l-4 ${statusMeta(application.status).cardAccent} hover:shadow-lg hover:-translate-y-0.5 dark:hover:shadow-black/40 transition-all cursor-grab active:cursor-grabbing ${
                 isDragging ? 'opacity-50 rotate-2 scale-95' : ''
             }`}
         >
@@ -77,12 +78,12 @@ export default function KanbanCard({
             {(showFollowUp || interviewSoon) && (
                 <div className="flex gap-1.5 mb-2 flex-wrap">
                     {showFollowUp && (
-                        <span className="text-xs px-2 py-0.5 rounded-full bg-orange-100 text-orange-700 font-medium">
+                        <span className="text-xs px-2 py-0.5 rounded-full bg-orange-100 text-orange-700 dark:bg-orange-400/15 dark:text-orange-300 font-medium">
                             Follow up?
                         </span>
                     )}
                     {interviewSoon && (
-                        <span className="text-xs px-2 py-0.5 rounded-full bg-blue-100 text-blue-700 font-medium">
+                        <span className="text-xs px-2 py-0.5 rounded-full bg-blue-100 text-blue-700 dark:bg-blue-400/15 dark:text-blue-300 font-medium">
                             Interview in {daysUntil(application.interviewDate!)}d
                         </span>
                     )}
@@ -91,7 +92,7 @@ export default function KanbanCard({
 
             {/* Header */}
             <div className="flex items-start justify-between mb-2">
-                <h4 className="font-semibold text-sm text-gray-900 line-clamp-2 flex-1">
+                <h4 className="font-semibold text-sm text-gray-900 dark:text-slate-100 line-clamp-2 flex-1">
                     {application.jobTitle}
                 </h4>
                 <div className="relative">
@@ -102,9 +103,9 @@ export default function KanbanCard({
                             if (rect) setMenuPos({ top: rect.bottom + 4, right: window.innerWidth - rect.right })
                             setShowMenu(!showMenu)
                         }}
-                        className="p-1 hover:bg-gray-100 rounded transition-colors"
+                        className="p-1 hover:bg-gray-100 dark:hover:bg-slate-800 rounded transition-colors"
                     >
-                        <MoreVertical className="w-4 h-4 text-gray-400" />
+                        <MoreVertical className="w-4 h-4 text-gray-400 dark:text-slate-500" />
                     </button>
 
                     {showMenu && (
@@ -114,15 +115,15 @@ export default function KanbanCard({
                                 onClick={() => setShowMenu(false)}
                             />
                             <div style={{ top: menuPos.top, right: menuPos.right }}
-                                 className="fixed w-40 bg-white rounded-lg shadow-xl border border-gray-200 py-1 z-50">
+                                 className="fixed w-40 bg-white dark:bg-slate-900 rounded-lg shadow-xl border border-gray-200 dark:border-slate-700 py-1 z-50">
                                 <button
                                     onClick={() => {
                                         onQuickEdit();
                                         setShowMenu(false);
                                     }}
-                                    className="w-full px-3 py-2 text-left text-sm text-gray-700 hover:bg-gray-50 flex items-center gap-2"
+                                    className="w-full px-3 py-2 text-left text-sm text-gray-700 dark:text-slate-300 hover:bg-gray-50 dark:hover:bg-slate-800/60 flex items-center gap-2"
                                 >
-                                    <Edit className="w-4 h-4 text-gray-500" />
+                                    <Edit className="w-4 h-4 text-gray-500 dark:text-slate-400" />
                                     Edit
                                 </button>
                                 <button
@@ -130,9 +131,9 @@ export default function KanbanCard({
                                         onViewHistory(application.id);
                                         setShowMenu(false);
                                     }}
-                                    className="w-full px-3 py-2 text-left text-sm text-gray-700 hover:bg-gray-50 flex items-center gap-2"
+                                    className="w-full px-3 py-2 text-left text-sm text-gray-700 dark:text-slate-300 hover:bg-gray-50 dark:hover:bg-slate-800/60 flex items-center gap-2"
                                 >
-                                    <History className="w-4 h-4 text-gray-500" />
+                                    <History className="w-4 h-4 text-gray-500 dark:text-slate-400" />
                                     History
                                 </button>
                             </div>
@@ -143,8 +144,8 @@ export default function KanbanCard({
 
             {/* Company */}
             <div className="flex items-center gap-2 mb-2">
-                <Building2 className="w-3.5 h-3.5 text-gray-400" />
-                <span className="text-xs text-gray-600 font-medium">
+                <Building2 className="w-3.5 h-3.5 text-gray-400 dark:text-slate-500" />
+                <span className="text-xs text-gray-600 dark:text-slate-400 font-medium">
                     {application.company}
                 </span>
             </div>
@@ -152,8 +153,8 @@ export default function KanbanCard({
             {/* Location */}
             {application.location && (
                 <div className="flex items-center gap-2 mb-2">
-                    <MapPin className="w-3.5 h-3.5 text-gray-400" />
-                    <span className="text-xs text-gray-500">
+                    <MapPin className="w-3.5 h-3.5 text-gray-400 dark:text-slate-500" />
+                    <span className="text-xs text-gray-500 dark:text-slate-400">
                         {application.location}
                     </span>
                 </div>
@@ -162,7 +163,7 @@ export default function KanbanCard({
             {/* Source */}
             {application.source && (
                 <div className="flex items-center gap-2 mb-2">
-                    <span className="text-xs text-gray-500 bg-gray-100 px-2 py-0.5 rounded">
+                    <span className="text-xs text-gray-500 dark:text-slate-400 bg-gray-100 dark:bg-slate-800 px-2 py-0.5 rounded">
                         {application.source}
                     </span>
                 </div>
@@ -179,21 +180,21 @@ export default function KanbanCard({
             {/* Recruiter */}
             {application.recruiterName && (
                 <div className="flex items-center gap-2 mb-2">
-                    <User className="w-3.5 h-3.5 text-gray-400" />
-                    <span className="text-xs text-gray-500">{application.recruiterName}</span>
+                    <User className="w-3.5 h-3.5 text-gray-400 dark:text-slate-500" />
+                    <span className="text-xs text-gray-500 dark:text-slate-400">{application.recruiterName}</span>
                 </div>
             )}
 
             {/* Date row */}
-            <div className="flex items-center gap-3 mt-3 pt-2 border-t border-gray-100 flex-wrap">
+            <div className="flex items-center gap-3 mt-3 pt-2 border-t border-gray-100 dark:border-slate-800 flex-wrap">
                 <div className="flex items-center gap-1.5">
-                    <Calendar className="w-3.5 h-3.5 text-gray-400" />
-                    <span className="text-xs text-gray-500">{formatDate(application.appliedDate)}</span>
+                    <Calendar className="w-3.5 h-3.5 text-gray-400 dark:text-slate-500" />
+                    <span className="text-xs text-gray-500 dark:text-slate-400">{formatDate(application.appliedDate)}</span>
                 </div>
                 {application.interviewDate && (
                     <div className="flex items-center gap-1.5">
-                        <Clock className={`w-3.5 h-3.5 ${interviewSoon ? 'text-blue-500' : 'text-gray-400'}`} />
-                        <span className={`text-xs ${interviewSoon ? 'text-blue-600 font-semibold' : 'text-gray-500'}`}>
+                        <Clock className={`w-3.5 h-3.5 ${interviewSoon ? 'text-blue-500' : 'text-gray-400 dark:text-slate-500'}`} />
+                        <span className={`text-xs ${interviewSoon ? 'text-blue-600 font-semibold' : 'text-gray-500 dark:text-slate-400'}`}>
                             {formatDate(application.interviewDate)}
                         </span>
                     </div>
@@ -202,8 +203,8 @@ export default function KanbanCard({
 
             {/* Notes Preview */}
             {application.notes && (
-                <div className="mt-2 pt-2 border-t border-gray-100">
-                    <p className="text-xs text-gray-500 line-clamp-2">
+                <div className="mt-2 pt-2 border-t border-gray-100 dark:border-slate-800">
+                    <p className="text-xs text-gray-500 dark:text-slate-400 line-clamp-2">
                         {application.notes}
                     </p>
                 </div>

@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { JobApplication, STATUSES, formatStatus } from "@/types/application";
 import StatusBadge from "@/components/common/StatusBadge";
-import { ExternalLink, Mail } from "lucide-react";
+import { ExternalLink, Mail, Pencil, Check, X } from "lucide-react";
 
 interface ApplicationRowProps {
     application: JobApplication;
@@ -60,17 +60,18 @@ export default function ApplicationRow({
     };
 
     return (
-        <tr className={`hover:bg-gray-50 ${showFollowUp ? 'bg-orange-50' : 'bg-white'}`}>
+        <tr className={`hover:bg-gray-50 dark:hover:bg-slate-800/60 ${showFollowUp ? 'bg-orange-50 dark:bg-orange-400/10' : 'bg-white dark:bg-slate-900'}`}>
             <td className="p-4">
                 <button
                     onClick={onQuickEdit}
-                    className="px-3 py-1.5 bg-blue-100 hover:bg-blue-200 text-blue-700 rounded-lg text-xs font-medium transition-all"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-blue-100 hover:bg-blue-200 text-blue-700 dark:bg-blue-400/15 dark:hover:bg-blue-400/25 dark:text-blue-300 rounded-lg text-xs font-medium transition-all cursor-pointer active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
                     title="Quick Edit"
                 >
-                    ✏️ Edit
+                    <Pencil size={12} aria-hidden="true" />
+                    Edit
                 </button>
             </td>
-            <td className="p-4 text-sm text-gray-800 font-medium">
+            <td className="p-4 text-sm text-gray-800 dark:text-slate-200 font-medium">
                 <button
                     onClick={() => onViewHistory(application.id)}
                     className="flex items-center gap-1 text-blue-600 hover:text-blue-800 hover:underline transition-colors group"
@@ -80,9 +81,9 @@ export default function ApplicationRow({
                     <ExternalLink size={12} className="opacity-0 group-hover:opacity-100 transition-opacity" />
                 </button>
             </td>
-            <td className="p-4 text-sm text-gray-600">{application.location}</td>
-            <td className="p-4 text-sm text-gray-800">{application.jobTitle}</td>
-            <td className="p-4 text-sm text-gray-600">
+            <td className="p-4 text-sm text-gray-600 dark:text-slate-400">{application.location}</td>
+            <td className="p-4 text-sm text-gray-800 dark:text-slate-200">{application.jobTitle}</td>
+            <td className="p-4 text-sm text-gray-600 dark:text-slate-400">
                 {application.jobUrl ? (
                     <button
                         onClick={handleSourceClick}
@@ -104,7 +105,7 @@ export default function ApplicationRow({
                         <select
                             value={editValue}
                             onChange={(e) => setEditValue(e.target.value)}
-                            className="px-2 py-1 rounded border border-gray-300 text-sm text-gray-900"
+                            className="px-2 py-1 rounded border border-gray-300 dark:border-slate-600 text-sm text-gray-900 dark:text-slate-100"
                             autoFocus
                         >
                             {STATUSES.map(s => (
@@ -113,15 +114,19 @@ export default function ApplicationRow({
                         </select>
                         <button
                             onClick={saveEdit}
-                            className="px-2 py-1 bg-green-500 text-white rounded text-xs hover:bg-green-600"
+                            className="px-2 py-1 bg-green-500 text-white rounded text-xs hover:bg-green-600 cursor-pointer"
+                            aria-label="Save"
+                            title="Save"
                         >
-                            ✓
+                            <Check size={14} aria-hidden="true" />
                         </button>
                         <button
                             onClick={cancelEditing}
-                            className="px-2 py-1 bg-gray-500 text-white rounded text-xs hover:bg-gray-600"
+                            className="px-2 py-1 bg-gray-500 text-white rounded text-xs hover:bg-gray-600 cursor-pointer"
+                            aria-label="Cancel"
+                            title="Cancel"
                         >
-                            ✕
+                            <X size={14} aria-hidden="true" />
                         </button>
                     </div>
                 ) : (
@@ -134,7 +139,7 @@ export default function ApplicationRow({
                                 <StatusBadge status={application.status} />
                                 {/* Edit icon - shows on hover */}
                                 <svg
-                                    className="w-4 h-4 text-gray-400 opacity-0 group-hover:opacity-100 transition-opacity flex-shrink-0"
+                                    className="w-4 h-4 text-gray-400 dark:text-slate-500 opacity-0 group-hover:opacity-100 transition-opacity flex-shrink-0"
                                     fill="none"
                                     stroke="currentColor"
                                     viewBox="0 0 24 24"
@@ -147,17 +152,17 @@ export default function ApplicationRow({
                 )}
             </td>
 
-            <td className="p-4 text-sm text-gray-600">
+            <td className="p-4 text-sm text-gray-600 dark:text-slate-400">
                 <div className="flex items-center gap-1.5">
                     {new Date(application.appliedDate).toLocaleDateString()}
                     {showFollowUp && (
-                        <span className="text-xs px-1.5 py-0.5 rounded-full bg-orange-100 text-orange-700 font-medium whitespace-nowrap">
+                        <span className="text-xs px-1.5 py-0.5 rounded-full bg-orange-100 text-orange-700 dark:bg-orange-400/15 dark:text-orange-300 font-medium whitespace-nowrap">
                             Follow up?
                         </span>
                     )}
                 </div>
             </td>
-            <td className="p-4 text-sm text-gray-600">
+            <td className="p-4 text-sm text-gray-600 dark:text-slate-400">
                 {application.interviewDate ? (
                     <span className={
                         application.interviewDate && daysUntil(application.interviewDate) >= 0 && daysUntil(application.interviewDate) <= 3
@@ -170,10 +175,10 @@ export default function ApplicationRow({
                     <span className="text-gray-300">—</span>
                 )}
             </td>
-            <td className="p-4 text-sm text-gray-600">
+            <td className="p-4 text-sm text-gray-600 dark:text-slate-400">
                 {application.salary || <span className="text-gray-300">—</span>}
             </td>
-            <td className="p-4 text-sm text-gray-600">
+            <td className="p-4 text-sm text-gray-600 dark:text-slate-400">
                 {application.recruiterName ? (
                     <div className="flex flex-col gap-0.5">
                         <span>{application.recruiterName}</span>
@@ -191,33 +196,37 @@ export default function ApplicationRow({
                     <span className="text-gray-300">—</span>
                 )}
             </td>
-            <td className="p-4 text-sm text-gray-600">
+            <td className="p-4 text-sm text-gray-600 dark:text-slate-400">
                 {new Date(application.lastModifiedDate).toLocaleDateString()}
             </td>
 
             {/* Notes - Expandable and Editable */}
-            <td className="p-4 text-sm text-gray-600">
+            <td className="p-4 text-sm text-gray-600 dark:text-slate-400">
                 {editingField === 'notes' ? (
                     <div className="flex gap-2 items-start">
             <textarea
                 value={editValue}
                 onChange={(e) => setEditValue(e.target.value)}
-                className="px-2 py-1 rounded border border-gray-300 text-sm text-gray-900 w-full"
+                className="px-2 py-1 rounded border border-gray-300 dark:border-slate-600 text-sm text-gray-900 dark:text-slate-100 w-full"
                 rows={3}
                 autoFocus
             />
                         <div className="flex flex-col gap-1">
                             <button
                                 onClick={saveEdit}
-                                className="px-2 py-1 bg-green-500 text-white rounded text-xs hover:bg-green-600"
+                                className="px-2 py-1 bg-green-500 text-white rounded text-xs hover:bg-green-600 cursor-pointer"
+                                aria-label="Save notes"
+                                title="Save"
                             >
-                                ✓
+                                <Check size={14} aria-hidden="true" />
                             </button>
                             <button
                                 onClick={cancelEditing}
-                                className="px-2 py-1 bg-gray-500 text-white rounded text-xs hover:bg-gray-600"
+                                className="px-2 py-1 bg-gray-500 text-white rounded text-xs hover:bg-gray-600 cursor-pointer"
+                                aria-label="Cancel editing notes"
+                                title="Cancel"
                             >
-                                ✕
+                                <X size={14} aria-hidden="true" />
                             </button>
                         </div>
                     </div>
@@ -260,12 +269,12 @@ export default function ApplicationRow({
                                             </div>
                                         )
                                     ) : (
-                                        <span className="text-gray-400 italic">Click to add notes...</span>
+                                        <span className="text-gray-400 dark:text-slate-500 italic">Click to add notes...</span>
                                     )}
                                 </div>
                                 {/* Edit icon - appears on hover */}
                                 <svg
-                                    className="w-4 h-4 text-gray-400 opacity-0 group-hover:opacity-100 transition-opacity flex-shrink-0"
+                                    className="w-4 h-4 text-gray-400 dark:text-slate-500 opacity-0 group-hover:opacity-100 transition-opacity flex-shrink-0"
                                     fill="none"
                                     stroke="currentColor"
                                     viewBox="0 0 24 24"

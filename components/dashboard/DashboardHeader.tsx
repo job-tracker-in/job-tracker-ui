@@ -1,6 +1,8 @@
 "use client";
 
 import { Briefcase, LogOut } from "lucide-react";
+import ThemeToggle from "@/components/dashboard/ThemeToggle";
+import { NumberTicker } from "@/components/magicui/number-ticker";
 
 interface DashboardHeaderProps {
     userName?: string | null;
@@ -9,52 +11,67 @@ interface DashboardHeaderProps {
     onLogout: () => void;
 }
 
+function greeting() {
+    const h = new Date().getHours();
+    if (h < 12) return "Good morning";
+    if (h < 18) return "Good afternoon";
+    return "Good evening";
+}
+
 export default function DashboardHeader({
                                             userName,
                                             totalElements,
                                             hasSessionError,
                                             onLogout,
                                         }: DashboardHeaderProps) {
+    // "Karthikeyan Rajendran" → "Karthikeyan"; an email falls back to the part before @
+    const firstName = (userName ?? "").split(/[\s@]/)[0] || "there";
+
     return (
-        <div className="bg-white/95 backdrop-blur-md rounded-2xl shadow-lg p-4 mb-4 border border-white/20">
-            <div className="flex justify-between items-center">
-                {/* Left Side - Compact Title & Stats */}
-                <div className="flex items-center gap-4">
-                    <div className="flex items-center gap-3">
-                        <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center shadow-lg">
-                            <Briefcase className="text-white" size={20} />
-                        </div>
-                        <div>
-                            <h1 className="text-xl font-bold text-gray-900">Job Tracker</h1>
-                            <p className="text-xs text-gray-600">
-                                Hey, <span className="font-semibold">{userName || "User"}</span>
-                            </p>
-                        </div>
+        <header className="relative overflow-hidden bg-white/95 dark:bg-slate-900/80 backdrop-blur-md rounded-2xl shadow-lg p-4 sm:p-5 mb-4 border border-white/20 dark:border-slate-700/60">
+            {/* Soft brand glow */}
+            <div className="pointer-events-none absolute -top-24 -left-10 h-48 w-48 rounded-full bg-cyan-400/20 blur-3xl" aria-hidden="true" />
+            <div className="pointer-events-none absolute -bottom-24 right-24 h-48 w-48 rounded-full bg-emerald-400/15 blur-3xl" aria-hidden="true" />
+
+            <div className="relative flex flex-wrap justify-between items-center gap-4">
+                <div className="flex items-center gap-4 min-w-0">
+                    <div className="w-12 h-12 shrink-0 rounded-2xl bg-gradient-to-br from-cyan-400 to-emerald-400 flex items-center justify-center shadow-lg shadow-cyan-500/30">
+                        <Briefcase className="text-gray-900" size={22} aria-hidden="true" />
+                    </div>
+                    <div className="min-w-0">
+                        <p className="text-xs uppercase tracking-widest text-gray-500 dark:text-slate-400">Job Tracker</p>
+                        <h1 className="text-xl sm:text-2xl font-bold text-gray-900 dark:text-slate-100 truncate">
+                            {greeting()}, {firstName}
+                        </h1>
                     </div>
 
-                    {/* Stats Badge */}
-                    <div className="hidden sm:flex items-center gap-1.5 bg-blue-50 text-blue-700 px-3 py-1.5 rounded-full border border-blue-200">
-                        <Briefcase size={14} />
-                        <span className="text-sm font-semibold">{totalElements}</span>
-                        <span className="text-xs">Applications</span>
+                    <div className="hidden md:flex items-baseline gap-1.5 ml-2 pl-4 border-l border-gray-200 dark:border-slate-700">
+                        <NumberTicker
+                            value={totalElements}
+                            className="text-2xl font-bold tracking-normal bg-gradient-to-r from-cyan-500 to-emerald-500 bg-clip-text text-transparent dark:text-transparent"
+                        />
+                        <span className="text-sm text-gray-500 dark:text-slate-400">applications tracked</span>
                     </div>
 
                     {hasSessionError && (
-                        <span className="text-xs text-red-500 bg-red-50 px-2 py-1 rounded-full border border-red-200">
-                            Session error
+                        <span role="status" className="text-xs text-red-600 bg-red-50 dark:bg-red-500/15 dark:text-red-300 px-2 py-1 rounded-full border border-red-200 dark:border-red-500/30">
+                            Session error — please sign in again
                         </span>
                     )}
                 </div>
 
-                {/* Right Side - Logout Button */}
-                <button
-                    onClick={onLogout}
-                    className="flex items-center gap-2 px-4 py-2 bg-red-500 hover:bg-red-600 text-white rounded-full text-sm font-medium transition-all shadow-lg hover:shadow-xl"
-                >
-                    <LogOut size={16} />
-                    <span className="hidden sm:inline">Logout</span>
-                </button>
+                <div className="flex items-center gap-2">
+                    <ThemeToggle />
+                    {/* Destructive action kept quieter than the primary actions */}
+                    <button
+                        onClick={onLogout}
+                        className="flex items-center gap-2 px-4 py-2.5 rounded-full text-sm font-medium border border-gray-200 dark:border-slate-700 text-gray-700 dark:text-slate-300 hover:border-red-300 hover:text-red-600 hover:bg-red-50 dark:hover:border-red-500/40 dark:hover:text-red-300 dark:hover:bg-red-500/10 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-400"
+                    >
+                        <LogOut size={16} aria-hidden="true" />
+                        <span className="hidden sm:inline">Logout</span>
+                    </button>
+                </div>
             </div>
-        </div>
+        </header>
     );
 }

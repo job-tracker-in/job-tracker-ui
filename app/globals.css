@@ -1,5 +1,12 @@
 @import "tailwindcss";
 
+/* dark: utilities follow the theme toggle (ThemeContext puts .dark on <html>), not the OS setting.
+   Tailwind v4 ignores darkMode in tailwind.config.ts, so it has to be declared here. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Native inputs, selects, date pickers and scrollbars switch with the theme */
+.dark { color-scheme: dark; }
+
 :root {
   --font-geist-sans: 'Geist', sans-serif;
   --font-geist-mono: 'Geist Mono', monospace;
@@ -70,4 +77,19 @@ html.dark {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+/* ---------- landing scroll story: small idle loops (scroll drives everything else) ---------- */
+@keyframes story-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2px); } }
+@keyframes story-hover { 0%, 100% { transform: translateY(0) rotate(var(--r)); } 50% { transform: translateY(-9px) rotate(var(--r)); } }
+@keyframes story-steam { 0% { opacity: 0; transform: translateY(4px); } 40% { opacity: 0.7; } 100% { opacity: 0; transform: translateY(-14px); } }
+@keyframes story-code { from { transform: translateY(0); } to { transform: translateY(-25px); } }
+@keyframes story-hint { 0% { transform: translateY(0); opacity: 1; } 70% { transform: translateY(10px); opacity: 0; } 100% { opacity: 0; } }
+.story-bob { animation: story-bob 3.2s ease-in-out infinite; }
+.story-hover { animation: story-hover 3s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.story-steam { animation: story-steam 2.4s ease-out infinite; transform-box: fill-box; }
+.story-code { animation: story-code 2.2s linear infinite; }
+.story-hint { animation: story-hint 1.6s ease-in-out infinite; }
+.story-spin { animation: spin 28s linear infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .story-anim { animation: none !important; }
 }

@@ -10,7 +10,7 @@ import ApplicationFilters from "@/components/dashboard/ApplicationFilters";
 import ApplicationTable from "@/components/dashboard/ApplicationTable";
 import ApplicationKanban from "@/components/dashboard/ApplicationKanban";
 import ControlsBar from "@/components/dashboard/ControlsBar";
-import ThemeToggle from "@/components/dashboard/ThemeToggle";
+import StatusSummary from "@/components/dashboard/StatusSummary";
 import AddApplicationModal from "@/components/dashboard/AddApplicationModal";
 import QuickEditModal from "@/components/dashboard/QuickEditModal";
 import ApplicationHistoryModal from "@/components/dashboard/ApplicationHistoryModal";
@@ -18,11 +18,17 @@ import ExtensionPromoModal from "@/components/dashboard/ExtensionPromoModal";
 import CvSection from "@/components/dashboard/CvSection";
 import { Columns, List } from "lucide-react";
 import { useTheme } from "@/app/contexts/ThemeContext";
+import { AnimatePresence, motion } from "framer-motion";
+import { duration, ease, spring } from "@/lib/motion";
+
+// The board has no pagination, so it loads every application at once; the table keeps 10 per page
+const KANBAN_PAGE_SIZE = 1000;
 
 export default function DashboardPage() {
     const { session, status, handleLogout, isLoading, isAuthenticated, accessToken } = useAuth();
     const { filters, handleFilterChange, clearFilters, buildQueryString } = useFilters();
     const { theme } = useTheme();
+    const [viewMode, setViewMode] = useState<'kanban' | 'table'>('kanban');
 
     const {
         applications,
@@ -36,7 +42,9 @@ export default function DashboardPage() {
         updateApplicationFields,
     } = useApplications({
         accessToken,
-        queryString: buildQueryString(),
+        queryString: viewMode === 'kanban'
+            ? buildQueryString({ page: 0, size: KANBAN_PAGE_SIZE })
+            : buildQueryString(),
     });
 
     const [showModal, setShowModal] = useState(false);
@@ -44,7 +52,6 @@ export default function DashboardPage() {
     const [showHistoryModal, setShowHistoryModal] = useState(false);
     const [editingApplication, setEditingApplication] = useState<JobApplication | null>(null);
     const [historyApplicationId, setHistoryApplicationId] = useState<string>("");
-    const [viewMode, setViewMode] = useState<'kanban' | 'table'>('kanban');
 
     // Fetch applications when session is ready or filters change
     useEffect(() => {
@@ -60,7 +67,8 @@ export default function DashboardPage() {
         filters.company,
         filters.page,
         filters.size,
-        filters.sortOrder
+        filters.sortOrder,
+        viewMode,
     ]);
 
     // Auth check - show loading state
@@ -142,18 +150,13 @@ export default function DashboardPage() {
 
             {/* Content Container */}
             <div className="max-w-7xl mx-auto relative z-10">
-                {/* Header with Theme Toggle */}
-                <div className="flex items-start gap-3 mb-4">
-                    <div className="flex-1">
-                        <DashboardHeader
-                            userName={session?.user?.name ?? session?.user?.email ?? undefined}
-                            totalElements={totalElements}
-                            hasSessionError={!!session?.error}
-                            onLogout={handleLogout}
-                        />
-                    </div>
-                    <ThemeToggle />
-                </div>
+                {/* Header (greeting, total, theme toggle, logout) */}
+                <DashboardHeader
+                    userName={session?.user?.name ?? session?.user?.email ?? undefined}
+                    totalElements={totalElements}
+                    hasSessionError={!!session?.error}
+                    onLogout={handleLogout}
+                />
 
                 {/* CV Upload */}
                 <CvSection accessToken={accessToken} />
@@ -175,36 +178,71 @@ export default function DashboardPage() {
                     <div className={`flex items-center gap-1 rounded-full p-1 shadow-lg ml-auto border ${
                         theme === 'dark'
                             ? 'bg-gray-800 border-gray-700'
-                            : 'bg-white border-gray-200'
+                            : 'bg-white dark:bg-slate-900 border-gray-200 dark:border-slate-700'
                     }`}>
                         <button
                             onClick={() => setViewMode('kanban')}
-                            className={`flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium transition-all ${
+                            aria-pressed={viewMode === 'kanban'}
+                            className={`relative flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${
                                 viewMode === 'kanban'
-                                    ? 'bg-blue-600 text-white shadow-md'
+                                    ? 'text-white'
                                     : theme === 'dark'
                                         ? 'text-gray-300 hover:text-gray-100'
-                                        : 'text-gray-600 hover:text-gray-900'
+                                        : 'text-gray-600 dark:text-slate-400 hover:text-gray-900 dark:hover:text-slate-100'
                             }`}
                         >
-                            <Columns size={16} />
-                            Kanban
+                            {/* One shared pill slides between the two buttons */}
+                            {viewMode === 'kanban' && (
+                                <motion.span
+                                    layoutId="view-toggle-pill"
+                                    className="absolute inset-0 rounded-full bg-blue-600 shadow-md"
+                                    transition={spring}
+                                />
+                            )}
+                            <span className="relative flex items-center gap-2">
+                                <Columns size={16} aria-hidden="true" />
+                                Kanban
+                            </span>
                         </button>
                         <button
                             onClick={() => setViewMode('table')}
-                            className={`flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium transition-all ${
+                            aria-pressed={viewMode === 'table'}
+                            className={`relative flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${
                                 viewMode === 'table'
-                                    ? 'bg-blue-600 text-white shadow-md'
+                                    ? 'text-white'
                                     : theme === 'dark'
                                         ? 'text-gray-300 hover:text-gray-100'
-                                        : 'text-gray-600 hover:text-gray-900'
+                                        : 'text-gray-600 dark:text-slate-400 hover:text-gray-900 dark:hover:text-slate-100'
                             }`}
                         >
-                            <List size={16} />
-                            Table
+                            {/* One shared pill slides between the two buttons */}
+                            {viewMode === 'table' && (
+                                <motion.span
+                                    layoutId="view-toggle-pill"
+                                    className="absolute inset-0 rounded-full bg-blue-600 shadow-md"
+                                    transition={spring}
+                                />
+                            )}
+                            <span className="relative flex items-center gap-2">
+                                <List size={16} aria-hidden="true" />
+                                Table
+                            </span>
                         </button>
                     </div>
                 </ControlsBar>
+
+                {/* Crossfade between Kanban and Table */}
+                <AnimatePresence mode="wait" initial={false}>
+                <motion.div
+                    key={viewMode}
+                    initial={{ opacity: 0, y: 6 }}
+                    animate={{ opacity: 1, y: 0, transition: { duration: duration.base, ease: ease.out } }}
+                    exit={{ opacity: 0, transition: { duration: duration.fast, ease: ease.in } }}
+                >
+                {/* Status summary: the board has every application loaded, so the counts are complete */}
+                {viewMode === 'kanban' && applications.length > 0 && (
+                    <StatusSummary applications={applications} />
+                )}
 
                 {/* Kanban View */}
                 {viewMode === 'kanban' && (
@@ -231,6 +269,8 @@ export default function DashboardPage() {
                         onViewHistory={handleViewHistory}
                     />
                 )}
+                </motion.div>
+                </AnimatePresence>
 
                 {/* Add Application Modal */}
                 <AddApplicationModal
@@ -313,6 +353,14 @@ export default function DashboardPage() {
                 
                 .animate-twinkle-slow {
                     animation: twinkle-slow 4s ease-in-out infinite;
+                }
+
+                /* Endless background motion stops for users who ask the OS for reduced motion */
+                @media (prefers-reduced-motion: reduce) {
+                    .animate-float, .animate-float-delayed, .animate-float-slow,
+                    .animate-twinkle, .animate-twinkle-delayed, .animate-twinkle-slow {
+                        animation: none;
+                    }
                 }
             `}</style>
         </div>

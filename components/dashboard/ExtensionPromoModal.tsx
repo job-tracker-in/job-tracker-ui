@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import ModalShell from "@/components/common/ModalShell";
+import { Puzzle } from "lucide-react";
 
 const EXTENSION_URL = "https://chromewebstore.google.com/detail/job-tracker-extension/gmpcfhjnmladcmlnpemnegmiddeebdce";
 const PROMO_DISMISSED_KEY = "extension_promo_dismissed";
@@ -21,32 +23,29 @@ export default function ExtensionPromoModal() {
         setShow(false);
     };
 
-    if (!show) return null;
-
     return (
-        <div className="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4 z-50">
-            <div className="bg-white rounded-3xl shadow-2xl max-w-md w-full overflow-hidden">
+        <ModalShell open={show} panelClassName="bg-white dark:bg-slate-900 rounded-3xl shadow-2xl max-w-md w-full overflow-hidden">
                 {/* Top accent bar */}
                 <div className="h-1.5 bg-gradient-to-r from-emerald-400 to-teal-500" />
 
                 <div className="p-8">
                     {/* Icon + badge */}
                     <div className="flex items-center gap-3 mb-5">
-                        <div className="w-14 h-14 bg-gradient-to-br from-emerald-50 to-teal-100 rounded-2xl flex items-center justify-center text-3xl flex-shrink-0">
-                            🧩
+                        <div className="w-14 h-14 bg-gradient-to-br from-emerald-50 to-teal-100 rounded-2xl flex items-center justify-center flex-shrink-0">
+                            <Puzzle size={28} className="text-emerald-600" aria-hidden="true" />
                         </div>
                         <div>
                             <span className="inline-block bg-emerald-100 text-emerald-700 text-xs font-bold uppercase tracking-widest px-2.5 py-1 rounded-full mb-1">
                                 New
                             </span>
-                            <p className="text-gray-500 text-sm">Chrome Extension available</p>
+                            <p className="text-gray-500 dark:text-slate-400 text-sm">Chrome Extension available</p>
                         </div>
                     </div>
 
-                    <h2 className="text-2xl font-bold text-gray-900 mb-3">
+                    <h2 className="text-2xl font-bold text-gray-900 dark:text-slate-100 mb-3">
                         Add jobs in one click
                     </h2>
-                    <p className="text-gray-500 text-sm leading-relaxed mb-6">
+                    <p className="text-gray-500 dark:text-slate-400 text-sm leading-relaxed mb-6">
                         Our Chrome extension detects job postings on LinkedIn —
                         and sends all the details straight to your tracker without any copy-pasting.
                     </p>
@@ -57,7 +56,7 @@ export default function ExtensionPromoModal() {
                             "Works on LinkedIn job postings",
                             "One click to log any job instantly",
                         ].map((item) => (
-                            <li key={item} className="flex items-center gap-2.5 text-sm text-gray-600">
+                            <li key={item} className="flex items-center gap-2.5 text-sm text-gray-600 dark:text-slate-400">
                                 <span className="text-emerald-500 font-bold text-base">✓</span>
                                 {item}
                             </li>
@@ -76,13 +75,12 @@ export default function ExtensionPromoModal() {
                         </a>
                         <button
                             onClick={dismiss}
-                            className="flex-1 px-5 py-3 bg-gray-100 hover:bg-gray-200 text-gray-600 font-medium rounded-full transition-colors text-sm"
+                            className="flex-1 px-5 py-3 bg-gray-100 dark:bg-slate-800 hover:bg-gray-200 dark:hover:bg-slate-700 text-gray-600 dark:text-slate-400 font-medium rounded-full transition-colors text-sm"
                         >
                             Maybe Later
                         </button>
                     </div>
                 </div>
-            </div>
-        </div>
+        </ModalShell>
     );
 }

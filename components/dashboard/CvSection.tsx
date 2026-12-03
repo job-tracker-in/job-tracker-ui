@@ -42,20 +42,20 @@ export default function CvSection({ accessToken }: CvSectionProps) {
     return (
         <div className={`rounded-2xl shadow-lg p-3 mb-4 border flex items-center justify-between gap-3 ${
             isDark
-                ? 'bg-white/10 border-white/20'
-                : 'bg-white/95 border-white/20'
+                ? 'bg-white/10 border-white/20 dark:border-slate-700/60'
+                : 'bg-white/95 dark:bg-slate-900/80 border-white/20 dark:border-slate-700/60'
         }`}>
             <div className="flex items-center gap-3">
                 <div className={`w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 ${
-                    cv ? 'bg-green-100' : 'bg-gray-100'
+                    cv ? 'bg-green-100' : 'bg-gray-100 dark:bg-slate-800'
                 }`}>
-                    <FileText size={16} className={cv ? 'text-green-600' : 'text-gray-400'} />
+                    <FileText size={16} className={cv ? 'text-green-600' : 'text-gray-400 dark:text-slate-500'} />
                 </div>
                 <div>
-                    <p className={`text-sm font-medium ${isDark ? 'text-white' : 'text-gray-800'}`}>
+                    <p className={`text-sm font-medium ${isDark ? 'text-white' : 'text-gray-800 dark:text-slate-200'}`}>
                         {cv ? cv.filename : 'No CV uploaded'}
                     </p>
-                    <p className={`text-xs ${isDark ? 'text-gray-400' : 'text-gray-500'}`}>
+                    <p className={`text-xs ${isDark ? 'text-gray-400 dark:text-slate-500' : 'text-gray-500 dark:text-slate-400'}`}>
                         {cv
                             ? `Uploaded ${new Date(cv.uploadedAt).toLocaleDateString()} · Used for cover letters`
                             : 'Upload your resume to personalise cover letters'}
